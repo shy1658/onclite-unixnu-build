@@ -50,9 +50,11 @@ jobs:
         run: |
           KERNEL_COMMIT=$(python3 - <<'PY'
           import re
-          p = 'UniXNU/profiles/os/ipados-17.7.11-21H461/profile.toml'
+          # Source trees are cloned one level above the workspace (cd .. in
+          # the clone step), so the profile lives at ../UniXNU.
+          p = '../UniXNU/profiles/os/ipados-17.7.11-21H461/profile.toml'
           s = open(p).read()
-          m = re.search(r'xnu_revision\s*=\s*"([0-9a-f]{40})"', s)
+          m = re.search(r'xnu_revision"?\s*=\s*"([0-9a-f]{40})"', s)
           if not m:
               raise SystemExit('xnu_revision not found in OS profile')
           print(m.group(1))
