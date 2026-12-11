@@ -75,11 +75,20 @@ ensure_repo https://github.com/UniXNU/UniXNU.git "$WORKDIR/UniXNU" "$UNIXNU_COMM
 ensure_repo https://github.com/bodammadob/UniXNU-onclite.git "$WORKDIR/UniXNU-onclite" "$DEVICE_COMMIT"
 ensure_repo https://github.com/ishakumari5/edk2-msm.git "$WORKDIR/edk2-msm-onclite" "$EDK2_COMMIT" onclite
 
-log "initializing edk2 submodules"
+log "initializing edk2 submodules (skip openssl test-only submodules)"
 cd "$WORKDIR/edk2-msm-onclite"
 git submodule init
 git config submodule.Common/edk2.url https://github.com/ishakumari5/edk2.git
-git submodule update --init --recursive --jobs 4
+# Pull only the five top-level submodules first. Do NOT use --recursive here:
+# that would drag in openssl's test-only submodules (boringssl/wycheproof/krb5/
+# pyca-cryptography), which are huge and not needed by the UEFI build.
+git submodule update --init --jobs "$JOBS"
+# Pull edk2's own submodules (openssl main source, softfloat, brotli, ...).
+# Still non-recursive, so openssl's test submodules are intentionally skipped.
+git -C Common/edk2 submodule update --init --jobs "$JOBS"
+# Pull nested submodules of the remaining top-level components, if any.
+git -C GPLDrivers/Library/SimpleInit submodule update --init --jobs "$JOBS" 2>/dev/null || true
+git -C tools/Installer submodule update --init --jobs "$JOBS" 2>/dev/null || true
 
 log "resolving kernel source commit"
 cd "$WORKDIR/UniXNU"
