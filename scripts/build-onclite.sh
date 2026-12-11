@@ -127,23 +127,28 @@ fi
 $SUDO chown -R "$(id -un):$(id -gn)" /opt/unixnu-linux 2>/dev/null || true
 python3 scripts/linux/setup-toolchain.py --check
 
-log "routing kernel compiler through ccache"
+log "restoring the real cross compiler in kernel.py"
 cd "$WORKDIR/UniXNU"
 python3 - <<'PY'
 from pathlib import Path
 p = Path('scripts/unixnu/kernel.py')
 s = p.read_text()
 old = "'CROSS_CLANG': str(toolchain / 'llvm/bin/clang')"
-new = "'CROSS_CLANG': '/usr/bin/ccache'"
-if old in s:
-    p.write_text(s.replace(old, new))
-    print('patched kernel.py: ccache enabled')
-elif new in s:
-    print('kernel.py already uses ccache')
+bad = "'CROSS_CLANG': '/usr/bin/ccache'"
+if bad in s:
+    p.write_text(s.replace(bad, old))
+    print('kernel.py: reverted ccache routing to the real clang')
+elif old in s:
+    print('kernel.py: already uses the real clang')
 else:
     raise SystemExit('CROSS_CLANG assignment not found')
 PY
 
+# ccache is NOT wired into CROSS_CLANG on purpose: MakeInc.cmd sets
+# MIGCC := $(CC), and CC resolves through the clang shim to CROSS_CLANG.
+# Pointing that at ccache makes MIG fail to build osfmk/mach/clock.h from
+# clock.defs (Makefile:306, Error 1), which kills installhdrs before the
+# kernel is compiled. The kernel compile is only a few minutes anyway.
 log "writing unixnu.local.toml"
 cat > unixnu.local.toml <<'EOF'
 [build]
