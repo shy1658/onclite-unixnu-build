@@ -33,8 +33,13 @@ jobs:
           cd ..
           git clone --depth 1 https://github.com/UniXNU/UniXNU.git
           git clone --depth 1 https://github.com/bodammadob/UniXNU-onclite.git
-          git clone --depth 1 --branch onclite --recurse-submodules \
+          git clone --depth 1 --branch onclite \
             https://github.com/ishakumari5/edk2-msm.git edk2-msm-onclite
+
+      - name: Initialize edk2 submodules with full history
+        run: |
+          cd ../edk2-msm-onclite
+          git submodule update --init --recursive --jobs 4
 
       - name: Install UniXNU Linux toolchain
         run: |
@@ -86,14 +91,20 @@ jobs:
             --dtb ../edk2-msm-onclite/Platform/Xiaomi/msm8953/FdtBlob_compat/onclite.dtb \
             -o boot-onclite.img
 
+      - name: Stage artifacts
+        if: always()
+        run: |
+          mkdir -p artifacts
+          cp ../UniXNU/boot-onclite.img artifacts/ 2>/dev/null || true
+          cp ../UniXNU/status.json artifacts/ 2>/dev/null || true
+          cp ../edk2-msm-onclite/Build/onclite/RELEASE_GCC5/FV/MSM8953_UEFI.fd artifacts/ 2>/dev/null || true
+          find ../UniXNU/out -name '*.log' -type f -exec cp {} artifacts/ \; 2>/dev/null || true
+          ls -la artifacts
+
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: onclite-ipados17-artifacts
-          path: |
-            ../UniXNU/boot-onclite.img
-            ../UniXNU/status.json
-            ../UniXNU/out/**/logs/*.log
-            ../edk2-msm-onclite/Build/onclite/RELEASE_GCC5/FV/MSM8953_UEFI.fd
+          path: artifacts/**/*
           if-no-files-found: warn
