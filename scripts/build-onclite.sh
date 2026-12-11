@@ -560,6 +560,47 @@ else:
     print('no duplicate root nodes to merge')
 PY
 
+# The root node declares no #address-cells/#size-cells, so UniXNU's FDT
+# reader falls back to 2 address + 1 size cells and rejects every root-level
+# reg (memory@0 is <0 0x40000000 0 0xC0000000>, four cells). Declare <2>/<2>
+# on the root so those registers parse; skip if it is already declared.
+log "declaring root address/size cells"
+python3 - <<'PY'
+import re
+from pathlib import Path
+
+p = Path('../UniXNU-onclite/dts/onclite.dts')
+lines = p.read_text().splitlines(keepends=True)
+
+# Look only at the root node's own property block (before its first child).
+root_start = None
+for index, raw in enumerate(lines):
+    if re.match(r'^/\s*\{\s*$', re.sub(r'//.*$', '', raw).strip()):
+        root_start = index
+        break
+if root_start is None:
+    raise SystemExit('root node not found in onclite.dts')
+
+already = False
+for raw in lines[root_start + 1:]:
+    text = re.sub(r'//.*$', '', raw).strip()
+    if not text:
+        continue
+    if re.match(r'^(?:[A-Za-z_][\w]*:\s*)?[A-Za-z_][\w@,.\-+]*\s*\{\s*$', text):
+        break            # first child node: root's own properties ended
+    if text.startswith('#address-cells') or text.startswith('#size-cells'):
+        already = True
+        break
+
+if already:
+    print('root already declares #address-cells/#size-cells')
+else:
+    lines.insert(root_start + 1, '    #address-cells = <2>;\n')
+    lines.insert(root_start + 2, '    #size-cells = <2>;\n')
+    p.write_text(''.join(lines))
+    print('declared #address-cells = <2>, #size-cells = <2> on the root node')
+PY
+
 log "building kernel, package and payload"
 cd "$WORKDIR/UniXNU"
 ./unixnu build kernel package -D ../UniXNU-onclite -j "$JOBS"
