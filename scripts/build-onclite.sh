@@ -601,6 +601,137 @@ else:
     print('declared #address-cells = <2>, #size-cells = <2> on the root node')
 PY
 
+# UniXNU's ADT builder wants /cpus as a direct child of the root node, each CPU
+# reg as a single affinity cell, a timebase on the node, and (for more than one
+# CPU) a /psci node. onclite.dts nests cpus under /soc, spreads every reg over
+# four cells, and has neither a timebase nor a psci node.
+log "moving the CPU description to the root node"
+python3 - <<'PY'
+import re
+from pathlib import Path
+
+TIMEBASE = 19200000          # MSM8953 APSS counter, the usual Qualcomm 19.2 MHz
+
+
+def clean(line):
+    return re.sub(r'//.*$', '', line).strip()
+
+
+def opening(line):
+    text = clean(line)
+    if re.match(r'^/\s*\{\s*$', text):
+        return (None, '/')
+    match = re.match(r'^(?:([A-Za-z_][\w]*):\s*)?([A-Za-z_][\w@,.\-+]*)\s*\{\s*$', text)
+    return (match.group(1), match.group(2)) if match else None
+
+
+def block_end(lines, start):
+    depth = 0
+    for index in range(start, len(lines)):
+        text = clean(lines[index])
+        depth += text.count('{') - text.count('}')
+        if depth == 0 and index > start:
+            return index
+    raise SystemExit('unbalanced braces around the cpus node')
+
+
+def root_bounds(lines):
+    for index, raw in enumerate(lines):
+        if re.match(r'^/\s*\{\s*$', clean(raw)):
+            return index, block_end(lines, index)
+    raise SystemExit('root node not found in onclite.dts')
+
+
+def direct_child(lines, start, end, name):
+    depth = 1
+    for index in range(start + 1, end):
+        entry = opening(lines[index])
+        if depth == 1 and entry and entry[1] == name:
+            return index
+        text = clean(lines[index])
+        depth += text.count('{') - text.count('}')
+    return None
+
+
+path = Path('../UniXNU-onclite/dts/onclite.dts')
+lines = path.read_text().splitlines(keepends=True)
+root_start, root_end = root_bounds(lines)
+
+if direct_child(lines, root_start, root_end, 'cpus') is not None:
+    print('/cpus already sits directly under the root node')
+else:
+    start = next((index for index, raw in enumerate(lines)
+                  if (opening(raw) or (None, None))[1] == 'cpus'), None)
+    if start is None:
+        raise SystemExit('no cpus node found in onclite.dts')
+    end = block_end(lines, start)
+    block = lines[start:end + 1]
+
+    # cpus is the only content of its reference block; drop that wrapper too
+    before = [i for i in range(start) if clean(lines[i])]
+    after = [i for i in range(end + 1, len(lines)) if clean(lines[i])]
+    first, last = start, end
+    if (before and after
+            and re.match(r'^&[A-Za-z_]\w*\s*\{\s*$', clean(lines[before[-1]]))
+            and re.match(r'^\}\s*;?\s*$', clean(lines[after[0]]))):
+        first, last = before[-1], after[0]
+    kept = lines[:first] + lines[last + 1:]
+
+    out, depth, cpus, timebase = [], 0, [], False
+    for position, raw in enumerate(block):
+        text = clean(raw)
+        indent = re.match(r'^\s*', raw).group()
+        entry = opening(raw)
+        if position == 0:
+            out.append(f'{indent}cpus {{\n')
+            depth = 1
+            continue
+        if re.match(r'^#address-cells\s*=', text):
+            out.append(f'{indent}#address-cells = <1>;\n')
+            continue
+        if re.match(r'^#size-cells\s*=', text):
+            out.append(f'{indent}#size-cells = <0>;\n')
+            if not timebase:
+                out.append(f'{indent}timebase-frequency = <{TIMEBASE}>;\n')
+                timebase = True
+            continue
+        if re.match(r'^timebase-frequency\s*=', text):
+            out.append(f'{indent}timebase-frequency = <{TIMEBASE}>;\n')
+            timebase = True
+            continue
+        if entry and depth == 1 and (entry[1] or '').startswith('cpu@'):
+            cpus.append(entry[1])
+            out.append(raw)
+            depth += 1
+            continue
+        if re.match(r'^reg\s*=\s*<[^>]*>\s*;', text) and depth == 2 and cpus:
+            affinity = int(cpus[-1].split('@', 1)[1], 0)
+            out.append(f'{indent}reg = <0x{affinity:x}>;\n')
+            continue
+        out.append(raw)
+        depth += text.count('{') - text.count('}')
+
+    if not timebase:
+        for index, raw in enumerate(out):
+            if re.match(r'^\s*cpus\s*\{\s*$', clean(raw)):
+                indent = re.match(r'^\s*', raw).group() + '    '
+                out.insert(index + 1, f'{indent}timebase-frequency = <{TIMEBASE}>;\n')
+                break
+
+    addition = list(out)
+    start2, end2 = root_bounds(kept)
+    if len(cpus) > 1 and direct_child(kept, start2, end2, 'psci') is None:
+        indent = re.match(r'^\s*', out[0]).group()
+        addition += [f'{indent}psci {{\n',
+                     f'{indent}    compatible = "arm,psci-1.0";\n',
+                     f'{indent}    method = "smc";\n',
+                     f'{indent}}};\n']
+
+    path.write_text(''.join(kept[:end2] + addition + kept[end2:]))
+    print(f'moved cpus to the root node: {len(cpus)} CPUs, '
+          f'timebase-frequency {TIMEBASE}, psci {"added" if len(addition) > len(out) else "already present"}')
+PY
+
 # board.toml still ships two unfilled placeholders: [payload.adt] chip_id = "0"
 # and root_match_volume_uuid = "REQUIRED_ROOT_VOLUME_UUID". The ADT generator
 # rejects a zero chip ID ("Platform identity requires a nonzero u64 seed and u32
