@@ -75,7 +75,7 @@ jobs:
           cd ../UniXNU
           python3 - <<'PY'
           from pathlib import Path
-          p = Path('out/onclite/ipados-17.7.11-21H461/onclite/tree/drivers/ArmCpu/ArmCpu.cpp')
+          p = Path('drivers/ArmCpu/ArmCpu.cpp')
           s = p.read_text()
           old = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) __attribute__((weak_import));'
           new = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) = nullptr;'
