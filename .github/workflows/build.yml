@@ -1,0 +1,99 @@
+name: Build UniXNU for Redmi 7 (iPadOS 17.7.11)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      DEVICE: onclite
+
+    steps:
+      - name: Checkout build repository
+        uses: actions/checkout@v4
+
+      - name: Show runner disk
+        run: df -h .
+
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            git make cmake ninja-build python3 python3-pip \
+            unifdef mtools device-tree-compiler qemu-system-arm \
+            gcc-aarch64-linux-gnu uuid-dev build-essential \
+            bison flex libssl-dev libclang-dev clang lld llvm \
+            iasl acpica-tools
+          python3 -m pip install --user --upgrade pip
+
+      - name: Clone source trees
+        run: |
+          cd ..
+          git clone --depth 1 https://github.com/UniXNU/UniXNU.git
+          git clone --depth 1 https://github.com/bodammadob/UniXNU-onclite.git
+          git clone --depth 1 --branch onclite --recurse-submodules \
+            https://github.com/ishakumari5/edk2-msm.git edk2-msm-onclite
+
+      - name: Install UniXNU Linux toolchain
+        run: |
+          cd ../UniXNU
+          sudo python3 scripts/linux/setup-toolchain.py
+          python3 scripts/linux/setup-toolchain.py --check
+
+      - name: Prepare local build config
+        run: |
+          cd ../UniXNU
+          cp unixnu.example.toml unixnu.local.toml
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("unixnu.local.toml")
+          s = p.read_text()
+          s = s.replace("../UniXNU-<device>", "../UniXNU-onclite")
+          s = s.replace("../uefi-<device>", "../edk2-msm-onclite")
+          s = s.replace(
+              "/path/to/firmware.dtb",
+              "../edk2-msm-onclite/Platform/Xiaomi/msm8953/FdtBlob_compat/onclite.dtb",
+          )
+          p.write_text(s)
+          PY
+          cat unixnu.local.toml
+
+      - name: Resolve configuration and fetch sources
+        run: |
+          cd ../UniXNU
+          ./unixnu defconfig ${DEVICE}_defconfig -D ../UniXNU-onclite
+          ./unixnu fetch -D ../UniXNU-onclite
+          ./unixnu status --json -D ../UniXNU-onclite | tee status.json
+
+      - name: Build UEFI firmware with edk2-msm
+        run: |
+          cd ../edk2-msm-onclite
+          ./build.sh --device onclite --release RELEASE
+
+      - name: Build kernel, package and payload
+        run: |
+          cd ../UniXNU
+          ./unixnu build kernel package -D ../UniXNU-onclite -j 4
+          ./unixnu payload -D ../UniXNU-onclite -j 4
+
+      - name: Assemble boot image
+        run: |
+          cd ../UniXNU
+          ./unixnu bootimg -D ../UniXNU-onclite \
+            --fd ../edk2-msm-onclite/Build/onclite/RELEASE_GCC5/FV/MSM8953_UEFI.fd \
+            --dtb ../edk2-msm-onclite/Platform/Xiaomi/msm8953/FdtBlob_compat/onclite.dtb \
+            -o boot-onclite.img
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: onclite-ipados17-artifacts
+          path: |
+            ../UniXNU/boot-onclite.img
+            ../UniXNU/status.json
+            ../UniXNU/out/**/logs/*.log
+            ../edk2-msm-onclite/Build/onclite/RELEASE_GCC5/FV/MSM8953_UEFI.fd
+          if-no-files-found: warn
