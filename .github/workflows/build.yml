@@ -6,9 +6,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 90
     env:
       DEVICE: onclite
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_COMPILER: /opt/unixnu-linux/llvm/bin/clang
+      CCACHE_MAXSIZE: 2G
 
     steps:
       - name: Checkout build repository
@@ -25,7 +28,7 @@ jobs:
             unifdef mtools device-tree-compiler qemu-system-arm \
             gcc-aarch64-linux-gnu uuid-dev build-essential \
             bison flex libssl-dev libclang-dev clang lld llvm \
-            iasl acpica-tools gettext
+            iasl acpica-tools gettext ccache
           python3 -m pip install --user --upgrade pip
 
       - name: Clone source trees
@@ -42,6 +45,29 @@ jobs:
           git submodule init
           git config submodule.Common/edk2.url https://github.com/ishakumari5/edk2.git
           git submodule update --init --recursive --jobs 4
+
+      - name: Resolve kernel source commit
+        run: |
+          KERNEL_COMMIT=$(python3 - <<'PY'
+          import re
+          p = 'UniXNU/profiles/os/ipados-17.7.11-21H461/profile.toml'
+          s = open(p).read()
+          m = re.search(r'xnu_revision\s*=\s*"([0-9a-f]{40})"', s)
+          if not m:
+              raise SystemExit('xnu_revision not found in OS profile')
+          print(m.group(1))
+          PY
+          )
+          echo "KERNEL_COMMIT=$KERNEL_COMMIT" >> "$GITHUB_ENV"
+          echo "kernel source commit: $KERNEL_COMMIT"
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-${{ env.KERNEL_COMMIT }}-${{ runner.os }}
+          restore-keys: |
+            ccache-${{ runner.os }}-
 
       - name: Prepare toolchain cache directory
         run: |
@@ -84,19 +110,59 @@ jobs:
           ./unixnu fetch -D ../UniXNU-onclite
           ./unixnu status --json -D ../UniXNU-onclite | tee status.json
 
+      - name: Route kernel compilation through ccache
+        run: |
+          cd ../UniXNU
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('scripts/unixnu/kernel.py')
+          s = p.read_text()
+          old = "'CROSS_CLANG': str(toolchain / 'llvm/bin/clang')"
+          new = "'CROSS_CLANG': '/usr/bin/ccache'"
+          if old not in s:
+              raise SystemExit('CROSS_CLANG assignment not found')
+          p.write_text(s.replace(old, new))
+          print('kernel compiler routed through ccache')
+          PY
+
       - name: Define optional platform sleep hook
         run: |
           cd ../UniXNU
           python3 - <<'PY'
           from pathlib import Path
-          p = Path('drivers/ArmCpu/ArmCpu.cpp')
-          s = p.read_text()
-          old = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) __attribute__((weak_import));'
-          new = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) = nullptr;'
-          if old not in s:
-              raise SystemExit('weak_import declaration not found in ArmCpu.cpp')
-          p.write_text(s.replace(old, new))
-          print('patched ArmCpu platform sleep hook definition')
+
+          # fetch() copies ArmCpu into out/.../tree, which is what actually
+          # gets compiled. Patch both the base checkout and the out tree copy.
+          paths = [
+              Path('drivers/ArmCpu/ArmCpu.cpp'),
+              Path('out/onclite/ipados-17.7.11-21H461/onclite/tree/drivers/ArmCpu/ArmCpu.cpp'),
+          ]
+          decl_old = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) __attribute__((weak_import));'
+          decl_new = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) = nullptr;'
+          # Taking the address of a real variable is always true and trips
+          # -Werror,-Wpointer-bool-conversion. Test the pointer value instead.
+          use_old = 'sleep == 1 && &arm64_platform_sleep_hook &&'
+          use_new = 'sleep == 1 && arm64_platform_sleep_hook &&'
+
+          patched = False
+          for p in paths:
+              if not p.exists():
+                  print(f'skip (missing): {p}')
+                  continue
+              s = p.read_text()
+              orig = s
+              if decl_old in s:
+                  s = s.replace(decl_old, decl_new)
+              if use_old in s:
+                  s = s.replace(use_old, use_new)
+              if s != orig:
+                  p.write_text(s)
+                  print(f'patched: {p}')
+                  patched = True
+              else:
+                  print(f'already patched or pattern absent: {p}')
+          if not patched:
+              raise SystemExit('ArmCpu.cpp patch did not apply to any file')
           PY
 
       - name: Build UEFI firmware with edk2-msm
@@ -114,6 +180,10 @@ jobs:
         run: |
           cd ../UniXNU
           find out/onclite/ipados-17.7.11-21H461 -maxdepth 5 -type f | sort | head -n 120
+
+      - name: ccache statistics
+        if: always()
+        run: ccache -s
 
       - name: Stage artifacts
         if: always()
