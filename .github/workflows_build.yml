@@ -1,0 +1,212 @@
+name: Build UniXNU for Redmi 7 (iPadOS 17.7.11)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      DEVICE: onclite
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_COMPILER: /opt/unixnu-linux/llvm/bin/clang
+      CCACHE_MAXSIZE: 2G
+
+    steps:
+      - name: Checkout build repository
+        uses: actions/checkout@v4
+
+      - name: Show runner disk
+        run: df -h .
+
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            git make cmake ninja-build python3 python3-pip \
+            unifdef mtools device-tree-compiler qemu-system-arm \
+            gcc-aarch64-linux-gnu uuid-dev build-essential \
+            bison flex libssl-dev libclang-dev clang lld llvm \
+            iasl acpica-tools gettext ccache
+          python3 -m pip install --user --upgrade pip
+
+      - name: Clone source trees
+        run: |
+          cd ..
+          git clone --depth 1 https://github.com/UniXNU/UniXNU.git
+          git clone --depth 1 https://github.com/bodammadob/UniXNU-onclite.git
+          git clone --depth 1 --branch onclite \
+            https://github.com/ishakumari5/edk2-msm.git edk2-msm-onclite
+
+      - name: Initialize edk2 submodules with full history
+        run: |
+          cd ../edk2-msm-onclite
+          git submodule init
+          git config submodule.Common/edk2.url https://github.com/ishakumari5/edk2.git
+          git submodule update --init --recursive --jobs 4
+
+      - name: Resolve kernel source commit
+        run: |
+          KERNEL_COMMIT=$(python3 - <<'PY'
+          import re
+          # Source trees are cloned one level above the workspace (cd .. in
+          # the clone step), so the profile lives at ../UniXNU.
+          p = '../UniXNU/profiles/os/ipados-17.7.11-21H461/profile.toml'
+          s = open(p).read()
+          m = re.search(r'xnu_revision"?\s*=\s*"([0-9a-f]{40})"', s)
+          if not m:
+              raise SystemExit('xnu_revision not found in OS profile')
+          print(m.group(1))
+          PY
+          )
+          echo "KERNEL_COMMIT=$KERNEL_COMMIT" >> "$GITHUB_ENV"
+          echo "kernel source commit: $KERNEL_COMMIT"
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-${{ env.KERNEL_COMMIT }}-${{ runner.os }}
+          restore-keys: |
+            ccache-${{ runner.os }}-
+
+      - name: Prepare toolchain cache directory
+        run: |
+          sudo mkdir -p /opt/unixnu-linux
+          sudo chown -R "$USER:$USER" /opt/unixnu-linux
+
+      - name: Cache UniXNU Linux toolchain
+        uses: actions/cache@v4
+        with:
+          path: /opt/unixnu-linux
+          key: unixnu-linux-toolchain-v1
+          restore-keys: |
+            unixnu-linux-toolchain-
+
+      - name: Install UniXNU Linux toolchain
+        run: |
+          cd ../UniXNU
+          sudo python3 scripts/linux/setup-toolchain.py
+          sudo chown -R "$USER:$USER" /opt/unixnu-linux
+          python3 scripts/linux/setup-toolchain.py --check
+
+      - name: Prepare local build config
+        run: |
+          cd ../UniXNU
+          cat > unixnu.local.toml <<'EOF'
+          [build]
+          device = "../UniXNU-onclite"
+          uefi = "../edk2-msm-onclite"
+          dtb = "../edk2-msm-onclite/Platform/Xiaomi/msm8953/FdtBlob_compat/onclite.dtb"
+          jobs = 4
+          target = "DEBUG"
+          kernel_args = ["-v", "serial=3", "debug=0x14e"]
+          EOF
+          cat unixnu.local.toml
+
+      - name: Resolve configuration and fetch sources
+        run: |
+          cd ../UniXNU
+          ./unixnu defconfig ${DEVICE}_defconfig -D ../UniXNU-onclite
+          ./unixnu fetch -D ../UniXNU-onclite
+          ./unixnu status --json -D ../UniXNU-onclite | tee status.json
+
+      # ccache stays installed but is deliberately NOT wired into CROSS_CLANG:
+      # MakeInc.cmd sets MIGCC := $(CC), and CC resolves through the clang shim
+      # to CROSS_CLANG. Pointing that at ccache makes MIG fail to build
+      # osfmk/mach/clock.h from clock.defs (Makefile:306, Error 1), which breaks
+      # installhdrs before the kernel is ever compiled. The kernel compile is
+      # only a few minutes; the toolchain cache above is where the real time goes.
+
+      - name: Define optional platform sleep hook
+        run: |
+          cd ../UniXNU
+          python3 - <<'PY'
+          from pathlib import Path
+
+          # ArmCpu only exists after fetch() pulled the components. The out
+          # tree may be a copy or a link of the base checkout, so handle both.
+          paths = [Path('drivers/ArmCpu/ArmCpu.cpp')]
+          paths += sorted(Path('out').glob('*/ipados-*/onclite/tree/drivers/ArmCpu/ArmCpu.cpp'))
+
+          decl_old = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) __attribute__((weak_import));'
+          decl_new = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) = nullptr;'
+          # Taking the address of a real variable is always true and trips
+          # -Werror,-Wpointer-bool-conversion. Test the pointer value instead.
+          use_old = 'sleep == 1 && &arm64_platform_sleep_hook &&'
+          use_new = 'sleep == 1 && arm64_platform_sleep_hook &&'
+
+          patched = False
+          seen = False
+          for p in paths:
+              if not p.exists():
+                  print(f'skip (missing): {p}')
+                  continue
+              seen = True
+              s = p.read_text()
+              orig = s
+              if decl_old in s:
+                  s = s.replace(decl_old, decl_new)
+              if use_old in s:
+                  s = s.replace(use_old, use_new)
+              if s != orig:
+                  p.write_text(s)
+                  print(f'patched: {p}')
+                  patched = True
+              else:
+                  print(f'already patched or pattern absent: {p}')
+          if not seen:
+              raise SystemExit('ArmCpu.cpp not found after fetch')
+          if not patched:
+              print('warning: nothing to patch; verify the hook is already defined')
+          PY
+
+      - name: Build UEFI firmware with edk2-msm
+        run: |
+          cd ../edk2-msm-onclite
+          ./build.sh --device onclite --release RELEASE
+
+      - name: Build kernel, package and payload
+        run: |
+          cd ../UniXNU
+          ./unixnu build kernel package -D ../UniXNU-onclite -j 4
+          ./unixnu payload -D ../UniXNU-onclite -j 4 --init-data --unique-chip-id 0x8011
+
+      - name: Show kernel build log on failure
+        if: failure()
+        run: |
+          cd ../UniXNU
+          for log in out/onclite/ipados-17.7.11-21H461/onclite/logs/*.log; do
+            [ -f "$log" ] || continue
+            echo "===== $log (last 120 lines) ====="
+            tail -n 120 "$log"
+          done
+
+      - name: Inspect produced payload
+        run: |
+          cd ../UniXNU
+          find out/onclite/ipados-17.7.11-21H461 -maxdepth 5 -type f | sort | head -n 120
+
+      - name: ccache statistics
+        if: always()
+        run: ccache -s
+
+      - name: Stage artifacts
+        if: always()
+        run: |
+          mkdir -p artifacts
+          cp ../UniXNU/status.json artifacts/ 2>/dev/null || true
+          cp ../edk2-msm-onclite/boot-onclite.img artifacts/ 2>/dev/null || true
+          cp ../edk2-msm-onclite/workspace/Build/onclite/RELEASE_CLANG38/FV/MSM8953_UEFI.fd artifacts/ 2>/dev/null || true
+          find ../UniXNU/out -path '*payload*' -type f -exec cp {} artifacts/ \; 2>/dev/null || true
+          find ../UniXNU/out -name '*.log' -type f -exec cp {} artifacts/ \; 2>/dev/null || true
+          ls -la artifacts
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: onclite-ipados17-artifacts
+          path: artifacts/**/*
+          if-no-files-found: warn
