@@ -53,9 +53,17 @@ mkdir -p "$WORKDIR" "$CCACHE_DIR" "$WORKDIR/artifacts"
 cd "$WORKDIR"
 
 if [[ "${SKIP_APT:-0}" != "1" ]]; then
+  log "disabling needrestart interactive service restart"
+  $SUDO mkdir -p /etc/needrestart/conf.d
+  printf '%s\n' "\$nrconf{restart} = 'l';" | \
+    $SUDO tee /etc/needrestart/conf.d/99-onclite-no-restart.conf >/dev/null
+  export DEBIAN_FRONTEND=noninteractive
+
   log "installing host dependencies"
-  $SUDO apt-get update
-  $SUDO apt-get install -y --no-install-recommends \
+  $SUDO env DEBIAN_FRONTEND=noninteractive apt-get update
+  $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    -o Dpkg::Options::="--force-confdef" \
+    -o Dpkg::Options::="--force-confold" \
     git make cmake ninja-build python3 python3-pip \
     unifdef mtools device-tree-compiler qemu-system-arm \
     gcc-aarch64-linux-gnu uuid-dev build-essential \
