@@ -1,0 +1,170 @@
+#!/usr/bin/env bash
+# Build UniXNU + iPadOS 17.7.11 payload for Redmi 7 (onclite) on an Ubuntu host.
+# Usage:
+#   chmod +x build-onclite.sh
+#   ./build-onclite.sh
+# Set SKIP_APT=1 to skip apt install/update on an already prepared machine.
+set -euo pipefail
+
+WORKDIR="${WORKDIR:-$HOME/onclite-build}"
+DEVICE="onclite"
+OS_PROFILE="ipados-17.7.11-21H461"
+JOBS="${JOBS:-4}"
+
+# Pinned source revisions used by the GitHub Actions workflow.
+UNIXNU_COMMIT="${UNIXNU_COMMIT:-7b1237932be1c66c85b39ddb702e1473deb1cc3b}"
+DEVICE_COMMIT="${DEVICE_COMMIT:-3fdceedfb8818db05e8452206aa30101e8593de9}"
+EDK2_COMMIT="${EDK2_COMMIT:-3aea0f807233d8aec683bed67ab6a5e62702058d}"
+
+export CCACHE_DIR="${CCACHE_DIR:-$WORKDIR/.ccache}"
+export CCACHE_COMPILER="${CCACHE_COMPILER:-/opt/unixnu-linux/llvm/bin/clang}"
+export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-2G}"
+
+SUDO=""
+if [[ "$(id -u)" -ne 0 ]]; then
+  SUDO="sudo"
+fi
+
+log() {
+  printf '\n=== %s ===\n' "$*"
+}
+
+ensure_repo() {
+  local url="$1" dir="$2" commit="$3" branch="${4:-}"
+  if [[ -d "$dir/.git" ]]; then
+    log "repo already present: $dir"
+    if [[ "$(git -C "$dir" rev-parse HEAD)" != "$commit" ]]; then
+      git -C "$dir" fetch --depth 1 origin "$commit"
+      git -C "$dir" checkout --detach "$commit"
+    fi
+    return
+  fi
+  log "cloning $url -> $dir"
+  if [[ -n "$branch" ]]; then
+    git clone --depth 1 --branch "$branch" "$url" "$dir"
+  else
+    git clone --depth 1 "$url" "$dir"
+  fi
+  git -C "$dir" fetch --depth 1 origin "$commit"
+  git -C "$dir" checkout --detach "$commit"
+}
+
+mkdir -p "$WORKDIR" "$CCACHE_DIR" "$WORKDIR/artifacts"
+cd "$WORKDIR"
+
+if [[ "${SKIP_APT:-0}" != "1" ]]; then
+  log "installing host dependencies"
+  $SUDO apt-get update
+  $SUDO apt-get install -y --no-install-recommends \
+    git make cmake ninja-build python3 python3-pip \
+    unifdef mtools device-tree-compiler qemu-system-arm \
+    gcc-aarch64-linux-gnu uuid-dev build-essential \
+    bison flex libssl-dev libclang-dev clang lld llvm \
+    iasl acpica-tools gettext ccache
+fi
+
+ensure_repo https://github.com/UniXNU/UniXNU.git "$WORKDIR/UniXNU" "$UNIXNU_COMMIT"
+ensure_repo https://github.com/bodammadob/UniXNU-onclite.git "$WORKDIR/UniXNU-onclite" "$DEVICE_COMMIT"
+ensure_repo https://github.com/ishakumari5/edk2-msm.git "$WORKDIR/edk2-msm-onclite" "$EDK2_COMMIT" onclite
+
+log "initializing edk2 submodules"
+cd "$WORKDIR/edk2-msm-onclite"
+git submodule init
+git config submodule.Common/edk2.url https://github.com/ishakumari5/edk2.git
+git submodule update --init --recursive --jobs 4
+
+log "resolving kernel source commit"
+cd "$WORKDIR/UniXNU"
+KERNEL_COMMIT=$(python3 - <<'PY'
+import re
+p = 'profiles/os/ipados-17.7.11-21H461/profile.toml'
+s = open(p).read()
+m = re.search(r'xnu_revision\s*=\s*"([0-9a-f]{40})"', s)
+if not m:
+    raise SystemExit('xnu_revision not found in OS profile')
+print(m.group(1))
+PY
+)
+echo "kernel source commit: $KERNEL_COMMIT"
+
+if [[ ! -x /opt/unixnu-linux/llvm/bin/clang ]]; then
+  log "building UniXNU Linux toolchain (this can take 30-40 minutes)"
+  cd "$WORKDIR/UniXNU"
+  $SUDO python3 scripts/linux/setup-toolchain.py
+fi
+$SUDO chown -R "$(id -un):$(id -gn)" /opt/unixnu-linux 2>/dev/null || true
+python3 scripts/linux/setup-toolchain.py --check
+
+log "routing kernel compiler through ccache"
+cd "$WORKDIR/UniXNU"
+python3 - <<'PY'
+from pathlib import Path
+p = Path('scripts/unixnu/kernel.py')
+s = p.read_text()
+old = "'CROSS_CLANG': str(toolchain / 'llvm/bin/clang')"
+new = "'CROSS_CLANG': '/usr/bin/ccache'"
+if old in s:
+    p.write_text(s.replace(old, new))
+    print('patched kernel.py: ccache enabled')
+elif new in s:
+    print('kernel.py already uses ccache')
+else:
+    raise SystemExit('CROSS_CLANG assignment not found')
+PY
+
+log "patching ArmCpu optional platform sleep hook"
+python3 - <<'PY'
+from pathlib import Path
+p = Path('drivers/ArmCpu/ArmCpu.cpp')
+s = p.read_text()
+old = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) __attribute__((weak_import));'
+new = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) = nullptr;'
+if old in s:
+    p.write_text(s.replace(old, new))
+    print('patched ArmCpu.cpp: sleep hook defined')
+elif new in s:
+    print('ArmCpu.cpp already patched')
+else:
+    raise SystemExit('weak_import declaration not found')
+PY
+
+log "writing unixnu.local.toml"
+cat > unixnu.local.toml <<'EOF'
+[build]
+device = "../UniXNU-onclite"
+uefi = "../edk2-msm-onclite"
+dtb = "../edk2-msm-onclite/Platform/Xiaomi/msm8953/FdtBlob_compat/onclite.dtb"
+jobs = 4
+target = "DEBUG"
+kernel_args = ["-v", "serial=3", "debug=0x14e"]
+EOF
+cat unixnu.local.toml
+
+log "resolving UniXNU configuration"
+./unixnu defconfig "${DEVICE}_defconfig" -D ../UniXNU-onclite
+./unixnu fetch -D ../UniXNU-onclite
+./unixnu status --json -D ../UniXNU-onclite | tee status.json
+
+log "building UEFI firmware with edk2-msm"
+cd "$WORKDIR/edk2-msm-onclite"
+./build.sh --device onclite --release RELEASE
+
+log "building kernel, package and payload"
+cd "$WORKDIR/UniXNU"
+./unixnu build kernel package -D ../UniXNU-onclite -j "$JOBS"
+./unixnu payload -D ../UniXNU-onclite -j "$JOBS" --init-data --unique-chip-id 0x8011
+
+log "ccache statistics"
+ccache -s
+
+log "staging artifacts"
+cd "$WORKDIR"
+cp UniXNU/status.json artifacts/ 2>/dev/null || true
+cp edk2-msm-onclite/boot-onclite.img artifacts/ 2>/dev/null || true
+cp edk2-msm-onclite/workspace/Build/onclite/RELEASE_CLANG38/FV/MSM8953_UEFI.fd artifacts/ 2>/dev/null || true
+find UniXNU/out -path '*payload*' -type f -exec cp {} artifacts/ \; 2>/dev/null || true
+find UniXNU/out -name '*.log' -type f -exec cp {} artifacts/ \; 2>/dev/null || true
+ls -la artifacts
+
+log "done"
+echo "Artifacts are in: $WORKDIR/artifacts"
