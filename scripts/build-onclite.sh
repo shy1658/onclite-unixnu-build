@@ -390,6 +390,43 @@ log "building UEFI firmware with edk2-msm"
 cd "$WORKDIR/edk2-msm-onclite"
 ./build.sh --device onclite --release RELEASE
 
+# The SoC feed's msm8953.dtsi has two problems for a plain /include/:
+#   1. a "/dts-v1/; /plugin/;" header, which collides with onclite.dts's own
+#      /dts-v1/; (dtc: "Header flags don't match earlier ones")
+#   2. its SoC node is written "soc {" with no label, so onclite.dts's "&soc"
+#      cannot resolve even once the file parses
+# Strip the header and give the node a label so the include behaves as a
+# fragment rather than an overlay.
+log "normalizing the SoC device tree include"
+python3 - <<'PY'
+from pathlib import Path
+
+found = False
+for path in sorted(Path('out/feeds').glob('UniXNU-msm8953-common*/dts/msm8953.dtsi')):
+    text = path.read_text()
+    body = text.lstrip()
+    notes = []
+
+    for directive in ('/dts-v1/;', '/plugin/;'):
+        if body.startswith(directive):
+            body = body[len(directive):].lstrip()
+            notes.append(f'stripped {directive}')
+
+    if 'soc:' not in body and 'soc {' in body:
+        body = body.replace('soc {', 'soc: soc {', 1)
+        notes.append('added soc label')
+
+    if notes:
+        path.write_text(body)
+        print(f'{path}: ' + ', '.join(notes))
+    else:
+        print(f'{path}: already normalized')
+    found = True
+
+if not found:
+    print('warning: msm8953.dtsi not found under out/feeds')
+PY
+
 log "building kernel, package and payload"
 cd "$WORKDIR/UniXNU"
 ./unixnu build kernel package -D ../UniXNU-onclite -j "$JOBS"
