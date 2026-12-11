@@ -479,6 +479,87 @@ for path in paths:
         print(f'{path}: no duplicate properties')
 PY
 
+# onclite.dts repeats hardware the SoC feed already describes under /soc
+# (mmc@07824000 and watchdog@0b017000). dtc rejects the shared label and the
+# duplicate nodes would register twice at boot, so fold each root-level copy
+# into the /soc node it duplicates: keep the board-specific properties, drop
+# compatible/reg (the feed supplies them), and emit an "&label { ... }" merge.
+log "merging duplicate device-tree nodes into the SoC node"
+python3 - <<'PY'
+import re
+from pathlib import Path
+
+feeds = list(Path('out/feeds').glob('UniXNU-msm8953-common*/dts/msm8953.dtsi'))
+if not feeds:
+    raise SystemExit('msm8953.dtsi not found under out/feeds; check that fetch ran')
+
+# Map every direct child of /soc to its label, e.g. mmc@07824000 -> sdc1.
+soc_children = {}
+stack = []
+for line in feeds[0].read_text().splitlines():
+    text = re.sub(r'//.*$', '', line).strip()
+    if not text:
+        continue
+    match = re.match(r'^(?:([A-Za-z_][\w]*):\s*)?([A-Za-z_][\w@,.\-+]*)\s*\{\s*$', text)
+    if match:
+        stack.append((match.group(1), match.group(2)))
+        continue
+    if text.startswith('}') and stack:
+        label, name = stack.pop()
+        if '/'.join(entry[1] for entry in stack) == 'soc' and label:
+            soc_children[name] = label
+
+dts_path = Path('../UniXNU-onclite/dts/onclite.dts')
+lines = dts_path.read_text().splitlines(keepends=True)
+kept_lines, merges, index, level, converted = [], [], 0, 0, []
+
+while index < len(lines):
+    raw = lines[index]
+    text = re.sub(r'//.*$', '', raw).strip()
+
+    info = None
+    if re.match(r'^/\s*\{\s*$', text):
+        info = (None, '/')
+    else:
+        match = re.match(r'^(?:([A-Za-z_][\w]*):\s*)?([A-Za-z_][\w@,.\-+]*)\s*\{\s*$', text)
+        if match:
+            info = (match.group(1), match.group(2))
+
+    if level == 1 and info and info[1] in soc_children:
+        label = soc_children[info[1]]
+        body, depth, cursor = [], 1, index + 1
+        while cursor < len(lines) and depth > 0:
+            candidate = lines[cursor]
+            depth += candidate.count('{') - candidate.count('}')
+            if depth == 0:
+                break
+            body.append(candidate)
+            cursor += 1
+        # compatible/reg come from the feed; everything else is board-specific.
+        extra = [line for line in body
+                 if not re.match(r'^\s*(compatible|reg)\s*=', line)]
+        # "&label { ... }" is a top-level construct, so these blocks are
+        # collected and appended after the root node rather than left in place.
+        merges.append(f'&{label} {{\n' + ''.join(extra) + '};\n')
+        converted.append(f'{info[1]} -> &{label}')
+        index = cursor + 1
+        continue
+
+    if info:
+        level += 1
+    elif text.startswith('}'):
+        level -= 1
+    kept_lines.append(raw)
+    index += 1
+
+if converted:
+    trailing = '' if kept_lines[-1].endswith('\n') else '\n'
+    dts_path.write_text(''.join(kept_lines) + trailing + '\n' + '\n'.join(merges))
+    print('merged into /soc: ' + ', '.join(converted))
+else:
+    print('no duplicate root nodes to merge')
+PY
+
 log "building kernel, package and payload"
 cd "$WORKDIR/UniXNU"
 ./unixnu build kernel package -D ../UniXNU-onclite -j "$JOBS"
