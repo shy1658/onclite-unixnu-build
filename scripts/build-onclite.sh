@@ -132,17 +132,39 @@ PY
 log "patching ArmCpu optional platform sleep hook"
 python3 - <<'PY'
 from pathlib import Path
-p = Path('drivers/ArmCpu/ArmCpu.cpp')
-s = p.read_text()
-old = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) __attribute__((weak_import));'
-new = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) = nullptr;'
-if old in s:
-    p.write_text(s.replace(old, new))
-    print('patched ArmCpu.cpp: sleep hook defined')
-elif new in s:
-    print('ArmCpu.cpp already patched')
-else:
-    raise SystemExit('weak_import declaration not found')
+
+# fetch() copies ArmCpu into out/.../tree, which is what actually gets
+# compiled. Patch both the base checkout and the out tree copy.
+paths = [
+    Path('drivers/ArmCpu/ArmCpu.cpp'),
+    Path('out/onclite/ipados-17.7.11-21H461/onclite/tree/drivers/ArmCpu/ArmCpu.cpp'),
+]
+decl_old = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) __attribute__((weak_import));'
+decl_new = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) = nullptr;'
+# Taking the address of a real variable is always true and trips
+# -Werror,-Wpointer-bool-conversion. Test the pointer value instead.
+use_old = 'sleep == 1 && &arm64_platform_sleep_hook &&'
+use_new = 'sleep == 1 && arm64_platform_sleep_hook &&'
+
+patched = False
+for p in paths:
+    if not p.exists():
+        print(f'skip (missing): {p}')
+        continue
+    s = p.read_text()
+    orig = s
+    if decl_old in s:
+        s = s.replace(decl_old, decl_new)
+    if use_old in s:
+        s = s.replace(use_old, use_new)
+    if s != orig:
+        p.write_text(s)
+        print(f'patched: {p}')
+        patched = True
+    else:
+        print(f'already patched or pattern absent: {p}')
+if not patched:
+    raise SystemExit('ArmCpu.cpp patch did not apply to any file')
 PY
 
 log "writing unixnu.local.toml"
