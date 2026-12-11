@@ -86,8 +86,23 @@ git submodule update --init --jobs "$JOBS"
 # Pull edk2's own submodules (openssl main source, softfloat, brotli, ...).
 # Still non-recursive, so openssl's test submodules are intentionally skipped.
 git -C Common/edk2 submodule update --init --jobs "$JOBS"
-# Pull nested submodules of the remaining top-level components, if any.
-git -C GPLDrivers/Library/SimpleInit submodule update --init --jobs "$JOBS" 2>/dev/null || true
+# SimpleInit pulls freetype from gitlab.freedesktop.org, which is unreachable
+# from mainland China. The official GitHub mirror carries the same commit
+# (6a2b3e4007e794bfc6c91030d0ed987f925164a8, verified present).
+# libs/FreeType.inf is listed in [Components], so this is a hard dependency.
+SI=GPLDrivers/Library/SimpleInit
+FREETYPE_DIR="$SI/libs/freetype"
+git -C "$SI" submodule init
+git -C "$SI" config submodule.libs/freetype.url https://github.com/freetype/freetype.git
+if ! git -C "$SI" submodule update --init --jobs "$JOBS"; then
+  echo "freetype checkout failed; clearing partial state and retrying once"
+  git -C "$SI" submodule deinit -f libs/freetype >/dev/null 2>&1 || true
+  # SimpleInit is itself a submodule, so its git dir is usually a pointer file.
+  # Resolve the real git dir before removing the nested module cache.
+  SI_GITDIR=$(git -C "$SI" rev-parse --absolute-git-dir 2>/dev/null || echo "$SI/.git")
+  rm -rf "$FREETYPE_DIR" "$SI_GITDIR/modules/libs/freetype"
+  git -C "$SI" submodule update --init --jobs "$JOBS"
+fi
 git -C tools/Installer submodule update --init --jobs "$JOBS" 2>/dev/null || true
 
 log "resolving kernel source commit"
@@ -96,7 +111,7 @@ KERNEL_COMMIT=$(python3 - <<'PY'
 import re
 p = 'profiles/os/ipados-17.7.11-21H461/profile.toml'
 s = open(p).read()
-m = re.search(r'xnu_revision\s*=\s*"([0-9a-f]{40})"', s)
+m = re.search(r'xnu_revision"?\s*=\s*"([0-9a-f]{40})"', s)
 if not m:
     raise SystemExit('xnu_revision not found in OS profile')
 print(m.group(1))
