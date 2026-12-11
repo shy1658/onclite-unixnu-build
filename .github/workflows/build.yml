@@ -1,5 +1,8 @@
 name: Build UniXNU for Redmi 7 (iPadOS 17.7.11)
 
+# The build itself lives in scripts/build-onclite.sh so that CI and a manual
+# Ubuntu host run exactly the same steps. The workflow only provisions the
+# runner and uploads what the script stages.
 on:
   workflow_dispatch:
 
@@ -8,7 +11,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      DEVICE: onclite
+      WORKDIR: ${{ github.workspace }}/work
+      JOBS: 4
+      SKIP_APT: "1"
+      DEBIAN_FRONTEND: noninteractive
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_COMPILER: /opt/unixnu-linux/llvm/bin/clang
       CCACHE_MAXSIZE: 2G
@@ -29,53 +35,14 @@ jobs:
             gcc-aarch64-linux-gnu uuid-dev build-essential \
             bison flex libssl-dev libclang-dev clang lld llvm \
             iasl acpica-tools gettext ccache
-          python3 -m pip install --user --upgrade pip
-
-      - name: Clone source trees
-        run: |
-          cd ..
-          git clone --depth 1 https://github.com/UniXNU/UniXNU.git
-          git clone --depth 1 https://github.com/bodammadob/UniXNU-onclite.git
-          git clone --depth 1 --branch onclite \
-            https://github.com/ishakumari5/edk2-msm.git edk2-msm-onclite
-
-      - name: Initialize edk2 submodules with full history
-        run: |
-          cd ../edk2-msm-onclite
-          git submodule init
-          git config submodule.Common/edk2.url https://github.com/ishakumari5/edk2.git
-          git submodule update --init --recursive --jobs 4
-
-      - name: Resolve kernel source commit
-        run: |
-          KERNEL_COMMIT=$(python3 - <<'PY'
-          import re
-          # Source trees are cloned one level above the workspace (cd .. in
-          # the clone step), so the profile lives at ../UniXNU.
-          p = '../UniXNU/profiles/os/ipados-17.7.11-21H461/profile.toml'
-          s = open(p).read()
-          m = re.search(r'xnu_revision"?\s*=\s*"([0-9a-f]{40})"', s)
-          if not m:
-              raise SystemExit('xnu_revision not found in OS profile')
-          print(m.group(1))
-          PY
-          )
-          echo "KERNEL_COMMIT=$KERNEL_COMMIT" >> "$GITHUB_ENV"
-          echo "kernel source commit: $KERNEL_COMMIT"
-
-      - name: Cache ccache
-        uses: actions/cache@v4
-        with:
-          path: ${{ env.CCACHE_DIR }}
-          key: ccache-${{ env.KERNEL_COMMIT }}-${{ runner.os }}
-          restore-keys: |
-            ccache-${{ runner.os }}-
 
       - name: Prepare toolchain cache directory
         run: |
           sudo mkdir -p /opt/unixnu-linux
           sudo chown -R "$USER:$USER" /opt/unixnu-linux
 
+      # The toolchain is 3136 CMake compile units of LLVM: 30-40 minutes. It is
+      # the only step worth caching, and it never changes between runs.
       - name: Cache UniXNU Linux toolchain
         uses: actions/cache@v4
         with:
@@ -84,290 +51,33 @@ jobs:
           restore-keys: |
             unixnu-linux-toolchain-
 
-      - name: Install UniXNU Linux toolchain
+      # ccache stays installed but is deliberately not wired into the kernel
+      # compiler: MakeInc.cmd derives MIGCC from CC, and pointing that at ccache
+      # breaks generation of osfmk/mach/clock.h during installhdrs.
+      - name: Build UEFI, kernel, package and payload
         run: |
-          cd ../UniXNU
-          sudo python3 scripts/linux/setup-toolchain.py
-          sudo chown -R "$USER:$USER" /opt/unixnu-linux
-          python3 scripts/linux/setup-toolchain.py --check
+          chmod +x scripts/build-onclite.sh
+          scripts/build-onclite.sh
 
-      - name: Prepare local build config
-        run: |
-          cd ../UniXNU
-          cat > unixnu.local.toml <<'EOF'
-          [build]
-          device = "../UniXNU-onclite"
-          uefi = "../edk2-msm-onclite"
-          dtb = "../edk2-msm-onclite/Platform/Xiaomi/msm8953/FdtBlob_compat/onclite.dtb"
-          jobs = 4
-          target = "DEBUG"
-          kernel_args = ["-v", "serial=3", "debug=0x14e"]
-          EOF
-          cat unixnu.local.toml
-
-      - name: Resolve configuration and fetch sources
-        run: |
-          cd ../UniXNU
-          ./unixnu defconfig ${DEVICE}_defconfig -D ../UniXNU-onclite
-          ./unixnu fetch -D ../UniXNU-onclite
-          ./unixnu status --json -D ../UniXNU-onclite | tee status.json
-
-      # ccache stays installed but is deliberately NOT wired into CROSS_CLANG:
-      # MakeInc.cmd sets MIGCC := $(CC), and CC resolves through the clang shim
-      # to CROSS_CLANG. Pointing that at ccache makes MIG fail to build
-      # osfmk/mach/clock.h from clock.defs (Makefile:306, Error 1), which breaks
-      # installhdrs before the kernel is ever compiled. The kernel compile is
-      # only a few minutes; the toolchain cache above is where the real time goes.
-
-      - name: Define optional platform sleep hook
-        run: |
-          cd ../UniXNU
-          python3 - <<'PY'
-          from pathlib import Path
-
-          # ArmCpu only exists after fetch() pulled the components. The out
-          # tree may be a copy or a link of the base checkout, so handle both.
-          paths = [Path('drivers/ArmCpu/ArmCpu.cpp')]
-          paths += sorted(Path('out').glob('*/ipados-*/onclite/tree/drivers/ArmCpu/ArmCpu.cpp'))
-
-          decl_old = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) __attribute__((weak_import));'
-          decl_new = 'extern "C" void (*arm64_platform_sleep_hook) (boolean_t boot_cpu) = nullptr;'
-          # Taking the address of a real variable is always true and trips
-          # -Werror,-Wpointer-bool-conversion. Test the pointer value instead.
-          use_old = 'sleep == 1 && &arm64_platform_sleep_hook &&'
-          use_new = 'sleep == 1 && arm64_platform_sleep_hook &&'
-
-          patched = False
-          seen = False
-          for p in paths:
-              if not p.exists():
-                  print(f'skip (missing): {p}')
-                  continue
-              seen = True
-              s = p.read_text()
-              orig = s
-              if decl_old in s:
-                  s = s.replace(decl_old, decl_new)
-              if use_old in s:
-                  s = s.replace(use_old, use_new)
-              if s != orig:
-                  p.write_text(s)
-                  print(f'patched: {p}')
-                  patched = True
-              else:
-                  print(f'already patched or pattern absent: {p}')
-          if not seen:
-              raise SystemExit('ArmCpu.cpp not found after fetch')
-          if not patched:
-              print('warning: nothing to patch; verify the hook is already defined')
-          PY
-
-      - name: Build UEFI firmware with edk2-msm
-        run: |
-          cd ../edk2-msm-onclite
-          ./build.sh --device onclite --release RELEASE
-
-      # The SoC feed's msm8953.dtsi has two problems for a plain /include/:
-      #   1. a "/dts-v1/; /plugin/;" header, which collides with onclite.dts's
-      #      own /dts-v1/; (dtc: "Header flags don't match earlier ones")
-      #   2. its SoC node is written "soc {" with no label, so onclite.dts's
-      #      "&soc" cannot resolve even once the file parses
-      - name: Normalize the SoC device tree include
-        run: |
-          cd ../UniXNU
-          python3 - <<'PY'
-          from pathlib import Path
-
-          found = False
-          for path in sorted(Path('out/feeds').glob('UniXNU-msm8953-common*/dts/msm8953.dtsi')):
-              text = path.read_text()
-              body = text.lstrip()
-              notes = []
-              for directive in ('/dts-v1/;', '/plugin/;'):
-                  if body.startswith(directive):
-                      body = body[len(directive):].lstrip()
-                      notes.append(f'stripped {directive}')
-              if 'soc:' not in body and 'soc {' in body:
-                  body = body.replace('soc {', 'soc: soc {', 1)
-                  notes.append('added soc label')
-              if notes:
-                  path.write_text(body)
-                  print(f'{path}: ' + ', '.join(notes))
-              else:
-                  print(f'{path}: already normalized')
-              found = True
-          if not found:
-              raise SystemExit('msm8953.dtsi not found under out/feeds; check that fetch ran')
-          PY
-
-      # onclite.dts declares device_type twice in cpu@0, which dtc rejects with
-      # duplicate_property_names. That only becomes reachable once the dtsi
-      # above parses, so drop the later duplicate of any property in the same
-      # node. The duplicates are identical, and dtc would take the last value,
-      # so keeping the first changes nothing.
-      - name: Remove duplicate device-tree properties
-        run: |
-          cd ../UniXNU
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-
-          paths = list(Path('out/feeds').glob('UniXNU-msm8953-common*/dts/msm8953.dtsi'))
-          paths += [Path('../UniXNU-onclite/dts/onclite.dts')]
-
-          for path in paths:
-              if not path.is_file():
-                  continue
-              lines = path.read_text().splitlines(keepends=True)
-              kept, frames, removed = [], [], []
-              for number, raw in enumerate(lines, 1):
-                  line = re.sub(r'//.*$', '', raw)
-                  line = re.sub(r'/\*.*?\*/', '', line).strip()
-                  if not line or line.startswith(('/dts-v1/', '/include/', '/plugin/')):
-                      kept.append(raw)
-                      continue
-                  if re.match(r'^(?:[A-Za-z_][\w]*:\s*)?[A-Za-z_][\w@,.\-+]*\s*\{\s*$', line):
-                      frames.append({})
-                      kept.append(raw)
-                      continue
-                  if line.startswith('}'):
-                      if frames:
-                          frames.pop()
-                      kept.append(raw)
-                      continue
-                  match = re.match(r'^([A-Za-z_][\w,.\-+#]*)\s*=', line)
-                  if match and frames:
-                      prop = match.group(1)
-                      if prop in frames[-1]:
-                          removed.append((number, prop, frames[-1][prop]))
-                          continue
-                      frames[-1][prop] = number
-                  kept.append(raw)
-              if removed:
-                  path.write_text(''.join(kept))
-                  for number, prop, first in removed:
-                      print(f'{path}: dropped duplicate {prop} at line {number} (first at {first})')
-              else:
-                  print(f'{path}: no duplicate properties')
-          PY
-
-      # onclite.dts repeats hardware the SoC feed already describes under /soc
-      # (mmc@07824000 and watchdog@0b017000). dtc rejects the shared label and
-      # the duplicate nodes would register twice at boot, so fold each
-      # root-level copy into the /soc node it duplicates: keep the
-      # board-specific properties, drop compatible/reg (the feed supplies
-      # them), and emit an "&label { ... }" merge at the end of the file.
-      - name: Merge duplicate device-tree nodes into the SoC node
-        run: |
-          cd ../UniXNU
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-
-          feeds = list(Path('out/feeds').glob('UniXNU-msm8953-common*/dts/msm8953.dtsi'))
-          if not feeds:
-              raise SystemExit('msm8953.dtsi not found under out/feeds; check that fetch ran')
-
-          soc_children = {}
-          stack = []
-          for line in feeds[0].read_text().splitlines():
-              text = re.sub(r'//.*$', '', line).strip()
-              if not text:
-                  continue
-              match = re.match(r'^(?:([A-Za-z_][\w]*):\s*)?([A-Za-z_][\w@,.\-+]*)\s*\{\s*$', text)
-              if match:
-                  stack.append((match.group(1), match.group(2)))
-                  continue
-              if text.startswith('}') and stack:
-                  label, name = stack.pop()
-                  if '/'.join(entry[1] for entry in stack) == 'soc' and label:
-                      soc_children[name] = label
-
-          dts_path = Path('../UniXNU-onclite/dts/onclite.dts')
-          lines = dts_path.read_text().splitlines(keepends=True)
-          kept_lines, merges, index, level, converted = [], [], 0, 0, []
-
-          while index < len(lines):
-              raw = lines[index]
-              text = re.sub(r'//.*$', '', raw).strip()
-              info = None
-              if re.match(r'^/\s*\{\s*$', text):
-                  info = (None, '/')
-              else:
-                  match = re.match(r'^(?:([A-Za-z_][\w]*):\s*)?([A-Za-z_][\w@,.\-+]*)\s*\{\s*$', text)
-                  if match:
-                      info = (match.group(1), match.group(2))
-              if level == 1 and info and info[1] in soc_children:
-                  label = soc_children[info[1]]
-                  body, depth, cursor = [], 1, index + 1
-                  while cursor < len(lines) and depth > 0:
-                      candidate = lines[cursor]
-                      depth += candidate.count('{') - candidate.count('}')
-                      if depth == 0:
-                          break
-                      body.append(candidate)
-                      cursor += 1
-                  extra = [line for line in body
-                           if not re.match(r'^\s*(compatible|reg)\s*=', line)]
-                  merges.append(f'&{label} {{\n' + ''.join(extra) + '};\n')
-                  converted.append(f'{info[1]} -> &{label}')
-                  index = cursor + 1
-                  continue
-              if info:
-                  level += 1
-              elif text.startswith('}'):
-                  level -= 1
-              kept_lines.append(raw)
-              index += 1
-
-          if converted:
-              trailing = '' if kept_lines[-1].endswith('\n') else '\n'
-              dts_path.write_text(''.join(kept_lines) + trailing + '\n' + '\n'.join(merges))
-              print('merged into /soc: ' + ', '.join(converted))
-          else:
-              print('no duplicate root nodes to merge')
-          PY
-
-      - name: Build kernel, package and payload
-        run: |
-          cd ../UniXNU
-          ./unixnu build kernel package -D ../UniXNU-onclite -j 4
-          ./unixnu payload -D ../UniXNU-onclite -j 4 --init-data --unique-chip-id 0x8011
-
-      - name: Show kernel build log on failure
+      - name: Show build logs on failure
         if: failure()
         run: |
-          cd ../UniXNU
-          for log in out/onclite/ipados-17.7.11-21H461/onclite/logs/*.log; do
+          for log in work/UniXNU/out/*/*/*/logs/*.log; do
             [ -f "$log" ] || continue
-            echo "===== $log (last 120 lines) ====="
-            tail -n 120 "$log"
+            echo "===== $log (last 150 lines) ====="
+            tail -n 150 "$log"
           done
-
-      - name: Inspect produced payload
-        run: |
-          cd ../UniXNU
-          find out/onclite/ipados-17.7.11-21H461 -maxdepth 5 -type f | sort | head -n 120
+          echo "===== device tree as built ====="
+          cat work/UniXNU-onclite/dts/onclite.dts 2>/dev/null | head -n 220 || true
 
       - name: ccache statistics
         if: always()
         run: ccache -s
-
-      - name: Stage artifacts
-        if: always()
-        run: |
-          mkdir -p artifacts
-          cp ../UniXNU/status.json artifacts/ 2>/dev/null || true
-          cp ../edk2-msm-onclite/boot-onclite.img artifacts/ 2>/dev/null || true
-          cp ../edk2-msm-onclite/workspace/Build/onclite/RELEASE_CLANG38/FV/MSM8953_UEFI.fd artifacts/ 2>/dev/null || true
-          find ../UniXNU/out -path '*payload*' -type f -exec cp {} artifacts/ \; 2>/dev/null || true
-          find ../UniXNU/out -name '*.log' -type f -exec cp {} artifacts/ \; 2>/dev/null || true
-          ls -la artifacts
 
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: onclite-ipados17-artifacts
-          path: artifacts/**/*
+          path: work/artifacts/**/*
           if-no-files-found: warn
