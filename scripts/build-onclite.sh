@@ -601,6 +601,42 @@ else:
     print('declared #address-cells = <2>, #size-cells = <2> on the root node')
 PY
 
+# board.toml still ships two unfilled placeholders: [payload.adt] chip_id = "0"
+# and root_match_volume_uuid = "REQUIRED_ROOT_VOLUME_UUID". The ADT generator
+# rejects a zero chip ID ("Platform identity requires a nonzero u64 seed and u32
+# chip ID") and uuid.UUID() rejects the placeholder. chip_id is the SoC msm-id,
+# which the device DTB carries as qcom,msm-id: 0x2015d/0x1015d/0x15d share the
+# low 16 bits 0x15d, and that is the value other MSM8953-class ports use. The
+# volume UUID only matters once a real userdata image exists, so clear it
+# instead of inventing one.
+log "filling board.toml platform identity placeholders"
+python3 - <<'PY'
+import re
+from pathlib import Path
+
+path = Path('../UniXNU-onclite/board.toml')
+text = path.read_text()
+changes = []
+
+match = re.search(r'^(\s*chip_id\s*=\s*)"([^"]*)"', text, re.M)
+if not match:
+    raise SystemExit('chip_id not found in board.toml')
+if match.group(2).strip() in ('', '0'):
+    text = text[:match.start()] + f'{match.group(1)}"0x15d"' + text[match.end():]
+    changes.append('chip_id -> 0x15d')
+
+match = re.search(r'^(\s*root_match_volume_uuid\s*=\s*)"([^"]*)"', text, re.M)
+if match and not re.fullmatch(r'[0-9a-fA-F-]{32,36}', match.group(2)):
+    text = text[:match.start()] + f'# {match.group(0).strip()}' + text[match.end():]
+    changes.append('root_match_volume_uuid placeholder commented out')
+
+if changes:
+    path.write_text(text)
+    print('; '.join(changes))
+else:
+    print('board.toml identity already usable')
+PY
+
 log "building kernel, package and payload"
 cd "$WORKDIR/UniXNU"
 ./unixnu build kernel package -D ../UniXNU-onclite -j "$JOBS"
