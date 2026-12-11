@@ -43,10 +43,24 @@ jobs:
           git config submodule.Common/edk2.url https://github.com/ishakumari5/edk2.git
           git submodule update --init --recursive --jobs 4
 
+      - name: Prepare toolchain cache directory
+        run: |
+          sudo mkdir -p /opt/unixnu-linux
+          sudo chown -R "$USER:$USER" /opt/unixnu-linux
+
+      - name: Cache UniXNU Linux toolchain
+        uses: actions/cache@v4
+        with:
+          path: /opt/unixnu-linux
+          key: unixnu-linux-toolchain-v1
+          restore-keys: |
+            unixnu-linux-toolchain-
+
       - name: Install UniXNU Linux toolchain
         run: |
           cd ../UniXNU
           sudo python3 scripts/linux/setup-toolchain.py
+          sudo chown -R "$USER:$USER" /opt/unixnu-linux
           python3 scripts/linux/setup-toolchain.py --check
 
       - name: Prepare local build config
