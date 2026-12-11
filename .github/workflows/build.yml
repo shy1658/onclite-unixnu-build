@@ -112,20 +112,12 @@ jobs:
           ./unixnu fetch -D ../UniXNU-onclite
           ./unixnu status --json -D ../UniXNU-onclite | tee status.json
 
-      - name: Route kernel compilation through ccache
-        run: |
-          cd ../UniXNU
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('scripts/unixnu/kernel.py')
-          s = p.read_text()
-          old = "'CROSS_CLANG': str(toolchain / 'llvm/bin/clang')"
-          new = "'CROSS_CLANG': '/usr/bin/ccache'"
-          if old not in s:
-              raise SystemExit('CROSS_CLANG assignment not found')
-          p.write_text(s.replace(old, new))
-          print('kernel compiler routed through ccache')
-          PY
+      # ccache stays installed but is deliberately NOT wired into CROSS_CLANG:
+      # MakeInc.cmd sets MIGCC := $(CC), and CC resolves through the clang shim
+      # to CROSS_CLANG. Pointing that at ccache makes MIG fail to build
+      # osfmk/mach/clock.h from clock.defs (Makefile:306, Error 1), which breaks
+      # installhdrs before the kernel is ever compiled. The kernel compile is
+      # only a few minutes; the toolchain cache above is where the real time goes.
 
       - name: Define optional platform sleep hook
         run: |
@@ -174,6 +166,39 @@ jobs:
         run: |
           cd ../edk2-msm-onclite
           ./build.sh --device onclite --release RELEASE
+
+      # The SoC feed's msm8953.dtsi has two problems for a plain /include/:
+      #   1. a "/dts-v1/; /plugin/;" header, which collides with onclite.dts's
+      #      own /dts-v1/; (dtc: "Header flags don't match earlier ones")
+      #   2. its SoC node is written "soc {" with no label, so onclite.dts's
+      #      "&soc" cannot resolve even once the file parses
+      - name: Normalize the SoC device tree include
+        run: |
+          cd ../UniXNU
+          python3 - <<'PY'
+          from pathlib import Path
+
+          found = False
+          for path in sorted(Path('out/feeds').glob('UniXNU-msm8953-common*/dts/msm8953.dtsi')):
+              text = path.read_text()
+              body = text.lstrip()
+              notes = []
+              for directive in ('/dts-v1/;', '/plugin/;'):
+                  if body.startswith(directive):
+                      body = body[len(directive):].lstrip()
+                      notes.append(f'stripped {directive}')
+              if 'soc:' not in body and 'soc {' in body:
+                  body = body.replace('soc {', 'soc: soc {', 1)
+                  notes.append('added soc label')
+              if notes:
+                  path.write_text(body)
+                  print(f'{path}: ' + ', '.join(notes))
+              else:
+                  print(f'{path}: already normalized')
+              found = True
+          if not found:
+              print('warning: msm8953.dtsi not found under out/feeds')
+          PY
 
       - name: Build kernel, package and payload
         run: |
