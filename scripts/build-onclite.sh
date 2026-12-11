@@ -430,6 +430,55 @@ if not found:
     raise SystemExit('msm8953.dtsi not found under out/feeds; check that fetch ran')
 PY
 
+# onclite.dts itself carries a duplicated property (cpu@0 declares
+# device_type twice), which dtc rejects with duplicate_property_names. That
+# error only becomes reachable once the dtsi above parses, so drop the later
+# duplicate of any property in the same node. dtc would take the last value
+# anyway, so keeping the first identical line changes nothing semantic.
+log "removing duplicate device-tree properties"
+python3 - <<'PY'
+import re
+from pathlib import Path
+
+paths = list(Path('out/feeds').glob('UniXNU-msm8953-common*/dts/msm8953.dtsi'))
+paths += [Path('../UniXNU-onclite/dts/onclite.dts')]
+
+for path in paths:
+    if not path.is_file():
+        continue
+    lines = path.read_text().splitlines(keepends=True)
+    kept, frames, removed = [], [], []
+    for number, raw in enumerate(lines, 1):
+        line = re.sub(r'//.*$', '', raw)
+        line = re.sub(r'/\*.*?\*/', '', line).strip()
+        if not line or line.startswith(('/dts-v1/', '/include/', '/plugin/')):
+            kept.append(raw)
+            continue
+        if re.match(r'^(?:[A-Za-z_][\w]*:\s*)?[A-Za-z_][\w@,.\-+]*\s*\{\s*$', line):
+            frames.append({})
+            kept.append(raw)
+            continue
+        if line.startswith('}'):
+            if frames:
+                frames.pop()
+            kept.append(raw)
+            continue
+        match = re.match(r'^([A-Za-z_][\w,.\-+#]*)\s*=', line)
+        if match and frames:
+            prop = match.group(1)
+            if prop in frames[-1]:
+                removed.append((number, prop, frames[-1][prop]))
+                continue
+            frames[-1][prop] = number
+        kept.append(raw)
+    if removed:
+        path.write_text(''.join(kept))
+        for number, prop, first in removed:
+            print(f'{path}: dropped duplicate {prop} at line {number} (first at {first})')
+    else:
+        print(f'{path}: no duplicate properties')
+PY
+
 log "building kernel, package and payload"
 cd "$WORKDIR/UniXNU"
 ./unixnu build kernel package -D ../UniXNU-onclite -j "$JOBS"
