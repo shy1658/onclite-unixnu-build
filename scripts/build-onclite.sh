@@ -398,6 +398,8 @@ cd "$WORKDIR/edk2-msm-onclite"
 # Strip the header and give the node a label so the include behaves as a
 # fragment rather than an overlay.
 log "normalizing the SoC device tree include"
+# The UEFI step above left us in edk2-msm-onclite; the feeds live under UniXNU.
+cd "$WORKDIR/UniXNU"
 python3 - <<'PY'
 from pathlib import Path
 
@@ -424,7 +426,8 @@ for path in sorted(Path('out/feeds').glob('UniXNU-msm8953-common*/dts/msm8953.dt
     found = True
 
 if not found:
-    print('warning: msm8953.dtsi not found under out/feeds')
+    # Fail loudly: silently skipping this is what let dtc fail on the last run.
+    raise SystemExit('msm8953.dtsi not found under out/feeds; check that fetch ran')
 PY
 
 log "building kernel, package and payload"
