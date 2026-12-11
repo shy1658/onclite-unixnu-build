@@ -181,6 +181,16 @@ jobs:
           ./unixnu build kernel package -D ../UniXNU-onclite -j 4
           ./unixnu payload -D ../UniXNU-onclite -j 4 --init-data --unique-chip-id 0x8011
 
+      - name: Show kernel build log on failure
+        if: failure()
+        run: |
+          cd ../UniXNU
+          for log in out/onclite/ipados-17.7.11-21H461/onclite/logs/*.log; do
+            [ -f "$log" ] || continue
+            echo "===== $log (last 120 lines) ====="
+            tail -n 120 "$log"
+          done
+
       - name: Inspect produced payload
         run: |
           cd ../UniXNU
