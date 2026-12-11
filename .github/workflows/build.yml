@@ -52,19 +52,15 @@ jobs:
       - name: Prepare local build config
         run: |
           cd ../UniXNU
-          cp unixnu.example.toml unixnu.local.toml
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("unixnu.local.toml")
-          s = p.read_text()
-          s = s.replace("../UniXNU-<device>", "../UniXNU-onclite")
-          s = s.replace("../uefi-<device>", "../edk2-msm-onclite")
-          s = s.replace(
-              "/path/to/firmware.dtb",
-              "../edk2-msm-onclite/Platform/Xiaomi/msm8953/FdtBlob_compat/onclite.dtb",
-          )
-          p.write_text(s)
-          PY
+          cat > unixnu.local.toml <<'EOF'
+          [build]
+          device = "../UniXNU-onclite"
+          uefi = "../edk2-msm-onclite"
+          dtb = "../edk2-msm-onclite/Platform/Xiaomi/msm8953/FdtBlob_compat/onclite.dtb"
+          jobs = 4
+          target = "DEBUG"
+          kernel_args = ["-v", "serial=3", "debug=0x14e"]
+          EOF
           cat unixnu.local.toml
 
       - name: Resolve configuration and fetch sources
@@ -83,23 +79,21 @@ jobs:
         run: |
           cd ../UniXNU
           ./unixnu build kernel package -D ../UniXNU-onclite -j 4
-          ./unixnu payload -D ../UniXNU-onclite -j 4
+          ./unixnu payload -D ../UniXNU-onclite -j 4 --init-data --unique-chip-id 0x8011
 
-      - name: Assemble boot image
+      - name: Inspect produced payload
         run: |
           cd ../UniXNU
-          ./unixnu bootimg -D ../UniXNU-onclite \
-            --fd ../edk2-msm-onclite/Build/onclite/RELEASE_GCC5/FV/MSM8953_UEFI.fd \
-            --dtb ../edk2-msm-onclite/Platform/Xiaomi/msm8953/FdtBlob_compat/onclite.dtb \
-            -o boot-onclite.img
+          find out/onclite/ipados-17.7.11-21H461 -maxdepth 5 -type f | sort | head -n 120
 
       - name: Stage artifacts
         if: always()
         run: |
           mkdir -p artifacts
-          cp ../UniXNU/boot-onclite.img artifacts/ 2>/dev/null || true
           cp ../UniXNU/status.json artifacts/ 2>/dev/null || true
-          cp ../edk2-msm-onclite/Build/onclite/RELEASE_GCC5/FV/MSM8953_UEFI.fd artifacts/ 2>/dev/null || true
+          cp ../edk2-msm-onclite/boot-onclite.img artifacts/ 2>/dev/null || true
+          cp ../edk2-msm-onclite/workspace/Build/onclite/RELEASE_CLANG38/FV/MSM8953_UEFI.fd artifacts/ 2>/dev/null || true
+          find ../UniXNU/out -path '*payload*' -type f -exec cp {} artifacts/ \; 2>/dev/null || true
           find ../UniXNU/out -name '*.log' -type f -exec cp {} artifacts/ \; 2>/dev/null || true
           ls -la artifacts
 
