@@ -203,6 +203,184 @@ if not patched:
     print('warning: nothing to patch; verify the hook is already defined')
 PY
 
+log "prefetching Apple DriverKit headers over git"
+# prepare-xnu-source.py downloads 26 headers from raw.githubusercontent.com,
+# which dies with SSL EOF here. Seed them with git and let that script read
+# them locally. Same implementation as scripts/prefetch-apple-headers.py;
+# inlined so this file stays self-contained for a single wget.
+python3 - "$PWD" <<'PREFETCH' || echo "warning: header prefetch failed; build may hit the network"
+import hashlib, json, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+DRIVERKIT_TAG = 'xnu-10063.121.3'
+TRUST_TAG = 'xnu-8796.101.5'
+DIRECTORIES = [(DRIVERKIT_TAG, 'iokit/DriverKit'),
+               (DRIVERKIT_TAG, 'iokit/DriverKit/crypto'),
+               (TRUST_TAG, 'EXTERNAL_HEADERS/TrustCache')]
+REPO = 'https://github.com/apple-oss-distributions/xnu'
+
+unixnu = Path(sys.argv[1]).resolve()
+# The tree is out/<device>/<profile>/<device>/tree, but do not hard-code the
+# depth: identify it by the script that consumes these headers.
+trees = [p for p in sorted(unixnu.glob('out/**/tree'))
+         if (p / 'scripts' / 'prepare-xnu-source.py').is_file()]
+if not trees:
+    print('warning: no out tree yet; skipping')
+    raise SystemExit(0)
+tree = trees[0]
+print(f'out tree: {tree.relative_to(unixnu)}')
+destination = tree / '.cache' / 'apple-headers'
+sources = tree / '.cache' / 'sources'
+
+by_tag = {}
+for tag, directory in DIRECTORIES:
+    by_tag.setdefault(tag, []).append(directory)
+
+seeded = False
+for tag, directories in by_tag.items():
+    with tempfile.TemporaryDirectory(prefix=f'apple-{tag}-') as tmp:
+        work = Path(tmp) / 'xnu'
+        # Apple's release tags are annotated, so "clone --branch <tag>" warns
+        # that the tag is not a commit. init + fetch + detached checkout of the
+        # peeled commit is the reliable way to land on the right tree.
+        try:
+            subprocess.run(['git', 'init', '--quiet', str(work)], check=True)
+            subprocess.run(['git', '-C', str(work), 'remote', 'add', 'origin', REPO], check=True)
+            subprocess.run(['git', '-C', str(work), 'fetch', '--quiet', '--depth', '1',
+                            '--filter=blob:none', 'origin',
+                            f'refs/tags/{tag}:refs/tags/{tag}'], check=True)
+            subprocess.run(['git', '-C', str(work), 'sparse-checkout', 'init',
+                            '--no-cone'], check=True)
+            subprocess.run(['git', '-C', str(work), 'sparse-checkout', 'set',
+                            *directories], check=True)
+            subprocess.run(['git', '-C', str(work), 'checkout', '--quiet',
+                            '--detach', f'refs/tags/{tag}^{{commit}}'], check=True)
+        except (subprocess.CalledProcessError, OSError) as error:
+            print(f'warning: cannot clone {tag}: {error}')
+            continue
+        copied = 0
+        for directory in directories:
+            source = work / directory
+            if not source.is_dir():
+                continue
+            target_dir = destination / tag / directory
+            target_dir.mkdir(parents=True, exist_ok=True)
+            for header in sorted(source.glob('*.h')):
+                shutil.copyfile(header, target_dir / header.name)
+                copied += 1
+        print(f'seeded {copied} headers from {tag}')
+        seeded = seeded or copied > 0
+
+# Apple ships 17 + 4 + 5 headers across these directories. A short count means
+# the sparse patterns did not match, so bail out instead of caching a partial set.
+EXPECTED = {'iokit/DriverKit': 17, 'iokit/DriverKit/crypto': 4,
+            'EXTERNAL_HEADERS/TrustCache': 5}
+
+# wget succeeds on links where python's urllib dies with SSL EOF, so use it to
+# fill whatever git could not fetch. Names are fixed by the two Apple tags.
+HEADERS = {
+    'iokit/DriverKit': [
+        'IOKernelReportStructs.h', 'IOKitKeys.h', 'IORPC.h', 'IOReportTypes.h',
+        'IOReturn.h', 'IOTypes.h', 'OSBoundedArray.h', 'OSBoundedArrayRef.h',
+        'OSBoundedPtr.h', 'OSBoundedPtrFwd.h', 'bounded_array.h',
+        'bounded_array_ref.h', 'bounded_ptr.h', 'bounded_ptr_fwd.h',
+        'macro_help.h', 'queue_implementation.h', 'safe_allocation.h'],
+    'iokit/DriverKit/crypto': ['aes.h', 'md5.h', 'sha1.h', 'sha2.h'],
+    'EXTERNAL_HEADERS/TrustCache': ['API.h', 'RawTypes.h', 'Return.h',
+                                    'Types.h', 'TypesConfig.h'],
+}
+BASE = 'https://raw.githubusercontent.com/apple-oss-distributions/xnu'
+for directory, names in HEADERS.items():
+    tag = TRUST_TAG if directory.startswith('EXTERNAL_HEADERS') else DRIVERKIT_TAG
+    target_dir = destination / tag / directory
+    target_dir.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        target = target_dir / name
+        if target.is_file() and target.stat().st_size > 0:
+            continue
+        url = f'{BASE}/{tag}/{directory}/{name}'
+        for tool in (['wget', '-q', '-T', '25', '-t', '3', '-O', str(target)],
+                     ['curl', '-fsSL', '--max-time', '25', '--retry', '3',
+                      '-o', str(target)]):
+            try:
+                subprocess.run([*tool, url], check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                print(f'wget: {directory}/{name}')
+                break
+            except (subprocess.CalledProcessError, OSError):
+                continue
+
+short = []
+for directory, expected in EXPECTED.items():
+    tag = TRUST_TAG if directory.startswith('EXTERNAL_HEADERS') else DRIVERKIT_TAG
+    found = len(list((destination / tag / directory).glob('*.h'))) if (destination / tag / directory).is_dir() else 0
+    if found < expected:
+        short.append(f'{directory}: {found}/{expected}')
+if short:
+    print('warning: incomplete header set (' + ', '.join(short) + '); not patching')
+    raise SystemExit(0)
+print('header set complete: 17 + 4 + 5')
+
+def blob_sha(data):
+    return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+
+def write_cache(cache, tag, directory, headers):
+    entries = [{'type': 'file', 'name': h.name, 'sha': blob_sha(h.read_bytes()),
+                'download_url': f'https://raw.githubusercontent.com/apple-oss-distributions/xnu/{tag}/{directory}/{h.name}'}
+               for h in sorted(headers.glob('*.h'))]
+    if not entries:
+        return
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cache.with_suffix('.tmp')
+    tmp.write_text(json.dumps(entries) + '\n')
+    tmp.replace(cache)
+    print(f'cache: {cache.name} ({len(entries)} entries)')
+
+dk = DRIVERKIT_TAG.removeprefix('xnu-')
+tr = TRUST_TAG.removeprefix('xnu-')
+write_cache(sources / f'xnu-driverkit-{dk}.json', DRIVERKIT_TAG,
+            'iokit/DriverKit', destination / DRIVERKIT_TAG / 'iokit/DriverKit')
+write_cache(sources / f'xnu-driverkit-crypto-{dk}.json', DRIVERKIT_TAG,
+            'iokit/DriverKit/crypto', destination / DRIVERKIT_TAG / 'iokit/DriverKit/crypto')
+write_cache(sources / f'xnu-trustcache-{tr}.json', TRUST_TAG,
+            'EXTERNAL_HEADERS/TrustCache', destination / TRUST_TAG / 'EXTERNAL_HEADERS/TrustCache')
+
+helper = '''# apple-headers-local: read pre-seeded Apple sources instead of the network.
+LOCAL_APPLE_HEADERS = Path(os.environ.get('UNIXNU_APPLE_HEADERS', '.cache/apple-headers'))
+
+
+def local_apple_header(url):
+    marker = '/apple-oss-distributions/xnu/'
+    if marker not in url:
+        return None
+    relative = url.split(marker, 1)[1].split('?', 1)[0]
+    candidate = LOCAL_APPLE_HEADERS / relative
+    return candidate if candidate.is_file() else None
+
+
+'''
+hook = '''def fetch(url):
+    local = local_apple_header(url)
+    if local is not None:
+        return local.read_bytes()
+'''
+for script in (tree / 'scripts/prepare-xnu-source.py',
+               unixnu / 'scripts/prepare-xnu-source.py'):
+    if not script.is_file():
+        continue
+    text = script.read_text()
+    if 'apple-headers-local' in text:
+        print(f'{script}: already patched')
+        continue
+    if 'def fetch(url):\n' not in text:
+        print(f'warning: {script}: fetch() anchor missing')
+        continue
+    text = text.replace('def fetch(url):\n', helper + 'def fetch(url):\n', 1)
+    text = text.replace('def fetch(url):\n', hook, 1)
+    script.write_text(text)
+    print(f'{script}: local headers preferred')
+PREFETCH
+
 log "building UEFI firmware with edk2-msm"
 cd "$WORKDIR/edk2-msm-onclite"
 ./build.sh --device onclite --release RELEASE
