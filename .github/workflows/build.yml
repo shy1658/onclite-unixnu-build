@@ -39,6 +39,8 @@ jobs:
       - name: Initialize edk2 submodules with full history
         run: |
           cd ../edk2-msm-onclite
+          git submodule init
+          git config submodule.Common/edk2.url https://github.com/ishakumari5/edk2.git
           git submodule update --init --recursive --jobs 4
 
       - name: Install UniXNU Linux toolchain
