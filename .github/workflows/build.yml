@@ -25,7 +25,7 @@ jobs:
             unifdef mtools device-tree-compiler qemu-system-arm \
             gcc-aarch64-linux-gnu uuid-dev build-essential \
             bison flex libssl-dev libclang-dev clang lld llvm \
-            iasl acpica-tools
+            iasl acpica-tools gettext
           python3 -m pip install --user --upgrade pip
 
       - name: Clone source trees
