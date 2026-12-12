@@ -102,16 +102,20 @@ def patch():
         'NumberOfSections = (UINTN)(Hdr.Pe32->FileHeader.NumberOfSections);',
     )
 
-    # 3) one line per section, before anything is copied
+    # 3) one line per section, before anything is copied. The file has two
+    #    identical for-loops: PeCoffLoaderGetPeHeader reads section headers,
+    #    PeCoffLoaderLoadImage copies them. A lookahead on the comment that
+    #    only follows the LoadImage loop keeps this anchor unique.
     insert_after(
-        r'(?m)^([ \t]*)for \(Index = 0; Index < NumberOfSections; Index\+\+\) \{$',
+        r'(?m)^([ \t]*)for \(Index = 0; Index < NumberOfSections; Index\+\+\) \{$'
+        r'(?=\n[ \t]*//\n[ \t]*// Read the section)',
         lambda indent: (
             '\n' + indent + 'DEBUG ((DEBUG_ERROR, "PREPI-DBG: sec %d: va=0x%x raw=0x%x virt=0x%x '
             'ptr=0x%x\\n",\n' +
             indent + '  Index, Section->VirtualAddress, Section->SizeOfRawData, '
             'Section->Misc.VirtualSize, Section->PointerToRawData));'),
         'print each section',
-        'for (Index = 0; Index < NumberOfSections; Index++) {',
+        '// Read the section',
     )
 
     # 4) the address the section is copied to, and how many bytes are read
