@@ -29,13 +29,22 @@ text = TARGET.read_text().replace('\r\n', '\n').replace('\r', '\n')
 if 'ONCLITE-FREEZE' in text:
     sys.exit('already patched, nothing to do')
 
-old = '  Status = InitializeCpuExceptionHandlersEx (VectorInfoList, NULL);'
-if text.count(old) != 1:
-    sys.exit(f'expected one InitializeCpuExceptionHandlersEx call, found {text.count(old)}')
+# This fork (edk2 @ 5801910) uses the pre-"Ex" API with one argument.
+# Accept either spelling so the patch works on both variants.
+old = None
+for cand in (
+    '  Status = InitializeCpuExceptionHandlers (VectorInfoList);',
+    '  Status = InitializeCpuExceptionHandlersEx (VectorInfoList, NULL);',
+):
+    if text.count(cand) == 1:
+        old = cand
+        break
+if old is None:
+    sys.exit('could not find a unique InitializeCpuExceptionHandlers call')
 
 new = (
     '  // ONCLITE-FREEZE: keep PrePi `b dead` vectors so faults hang instead of reboot.\n'
-    '  // Status = InitializeCpuExceptionHandlersEx (VectorInfoList, NULL);\n'
+    '  // ' + old.strip() + '\n'
     '  Status = EFI_SUCCESS;'
 )
 text = text.replace(old, new, 1)
