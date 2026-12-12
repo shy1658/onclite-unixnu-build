@@ -22,8 +22,10 @@ TARGET = Path('Silicon/Qualcomm/QcomPkg/QcomCommonDsc.inc')
 MARKER = 'PrePi keeps the LZMA decoder'
 
 NEEDED = [
+    # BASE type library: legal for a SEC module. Do not add
+    # DxeCrc32GuidedSectionExtractLib here - it pulls in UefiBootServicesTableLib,
+    # which edk2 refuses to consume from a SEC module (error 1001).
     'NULL|MdeModulePkg/Library/LzmaCustomDecompressLib/LzmaCustomDecompressLib.inf',
-    'NULL|MdeModulePkg/Library/DxeCrc32GuidedSectionExtractLib/DxeCrc32GuidedSectionExtractLib.inf',
 ]
 
 
