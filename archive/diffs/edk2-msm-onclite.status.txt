@@ -1,0 +1,4 @@
+ m Common/edk2
+ M Silicon/Qualcomm/QcomPkg/QcomCommonDsc.inc
+ m tools/Installer
+?? Silicon/Qualcomm/QcomPkg/QcomCommonDsc.inc.bak

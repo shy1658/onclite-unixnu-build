@@ -1,0 +1,5 @@
+[[source]]
+name = "msm8953"
+kind = "soc"
+git = "https://github.com/bodammadob/UniXNU-msm8953-common"
+commit = "4fcd7b2afff3dfad095abb2c8b3aa0f1d04f038e"

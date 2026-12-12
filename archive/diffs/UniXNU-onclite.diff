@@ -1,0 +1,170 @@
+diff --git a/board.toml b/board.toml
+index c7e646e..1ae4b94 100644
+--- a/board.toml
++++ b/board.toml
+@@ -64,9 +64,9 @@ unixnu = "../UniXNU"
+ "ipados-17.7.11-21H461" = "onclite_defconfig"
+ 
+ [payload.adt]
+-chip_id = "0"
++chip_id = "0x15d"
+ owned_memory_size = "0xC0000000"
+-root_match_volume_uuid = "REQUIRED_ROOT_VOLUME_UUID"
++# root_match_volume_uuid = "REQUIRED_ROOT_VOLUME_UUID"
+ cpu_regs = "0,0x100"
+ psci_method = "smc"
+ packed_data_ramdisk = true
+diff --git a/dts/onclite.dts b/dts/onclite.dts
+index 5a9ab1c..10904b5 100644
+--- a/dts/onclite.dts
++++ b/dts/onclite.dts
+@@ -2,6 +2,8 @@
+ /include/ "msm8953.dtsi"
+ 
+ / {
++    #address-cells = <2>;
++    #size-cells = <2>;
+     model = "Xiaomi Redmi 7 (onclite)";
+     compatible = "xiaomi,onclite", "qcom,msm8953";
+ 
+@@ -101,96 +103,96 @@
+     };
+ 
+     // eMMC storage (MSM SDC1)
+-    mmc1: mmc@07824000 {
+-        compatible = "qcom,sdhci-msm8953";
+-        reg = <0 0x07824000 0 0x1000>;
+-        interrupt-parent = <&gic>;
+-        interrupts = <0 0 0>;
+-        bus-width = <8>;
+-        cap-mmc-highspeed;
+-        cap-sd-highspeed;
+-        mmc-hs200-1_8v;
+-    };
+ 
+     // APCS Watchdog
+-    watchdog: watchdog@0b017000 {
+-        compatible = "qcom,apcs-watchdog";
+-        reg = <0 0x0b017000 0 0x1000>;
+-        interrupt-parent = <&gic>;
+-        interrupts = <0 0 0>;
+-    };
+ 
+     // CPU power domain
+     cpu_power: cpu-power@0 {
+         compatible = "qcom,msm-cpu-power";
+     };
+-};
+-
+-// CPUs (Kryo 250 / Cortex-A53, 8 cores)
+-&soc {
+-    cpus: cpus {
+-        #address-cells = <2>;
++    cpus {
++        #address-cells = <1>;
+         #size-cells = <0>;
++        timebase-frequency = <19200000>;
+         enable-method = "psci";
+ 
+         cpu0: cpu@0 {
+             device_type = "cpu";
+             compatible = "arm,cortex-a53";
+-            reg = <0 0x0 0 0x0>;
++            reg = <0x0>;
+             enable-method = "psci";
+-            device_type = "cpu";
+         };
+ 
+         cpu1: cpu@1 {
+             device_type = "cpu";
+             compatible = "arm,cortex-a53";
+-            reg = <0 0x1 0 0x0>;
++            reg = <0x1>;
+             enable-method = "psci";
+         };
+ 
+         cpu2: cpu@2 {
+             device_type = "cpu";
+             compatible = "arm,cortex-a53";
+-            reg = <0 0x2 0 0x0>;
++            reg = <0x2>;
+             enable-method = "psci";
+         };
+ 
+         cpu3: cpu@3 {
+             device_type = "cpu";
+             compatible = "arm,cortex-a53";
+-            reg = <0 0x3 0 0x0>;
++            reg = <0x3>;
+             enable-method = "psci";
+         };
+ 
+         cpu4: cpu@4 {
+             device_type = "cpu";
+             compatible = "arm,cortex-a53";
+-            reg = <0 0x4 0 0x0>;
++            reg = <0x4>;
+             enable-method = "psci";
+         };
+ 
+         cpu5: cpu@5 {
+             device_type = "cpu";
+             compatible = "arm,cortex-a53";
+-            reg = <0 0x5 0 0x0>;
++            reg = <0x5>;
+             enable-method = "psci";
+         };
+ 
+         cpu6: cpu@6 {
+             device_type = "cpu";
+             compatible = "arm,cortex-a53";
+-            reg = <0 0x6 0 0x0>;
++            reg = <0x6>;
+             enable-method = "psci";
+         };
+ 
+         cpu7: cpu@7 {
+             device_type = "cpu";
+             compatible = "arm,cortex-a53";
+-            reg = <0 0x7 0 0x0>;
++            reg = <0x7>;
+             enable-method = "psci";
+         };
+     };
++    psci {
++        compatible = "arm,psci-1.0";
++        method = "smc";
++    };
+ };
+ 
++// CPUs (Kryo 250 / Cortex-A53, 8 cores)
++
+ // Set CPU status, reserved memory, peripheral wiring, and firmware inputs
+ // from this board's hardware documentation.
++
++&sdc1 {
++        interrupt-parent = <&gic>;
++        interrupts = <0 0 0>;
++        bus-width = <8>;
++        cap-mmc-highspeed;
++        cap-sd-highspeed;
++        mmc-hs200-1_8v;
++};
++
++&watchdog {
++        interrupt-parent = <&gic>;
++        interrupts = <0 0 0>;
++};
+diff --git a/unixnu.lock b/unixnu.lock
+index 9a0d319..dabe1ca 100644
+--- a/unixnu.lock
++++ b/unixnu.lock
+@@ -21,5 +21,8 @@ commit = "a00a4cc36da2110578bcf3b8eeeeb93dcc7f4e11"
+ [source."libpthread"]
+ commit = "c0e60fb5ecfc54cf379c261d3f9572cc22ded891"
+ 
++[source."msm8953"]
++commit = "4fcd7b2afff3dfad095abb2c8b3aa0f1d04f038e"
++
+ [source."xnu"]
+ commit = "d8b80295118ef25ac3a784134bcf95cd8e88109f"

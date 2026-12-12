@@ -1,0 +1,2 @@
+origin	https://github.com/ishakumari5/edk2-msm.git (fetch)
+origin	https://github.com/ishakumari5/edk2-msm.git (push)

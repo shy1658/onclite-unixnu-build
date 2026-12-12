@@ -1,0 +1,129 @@
+==========================================
+ onclite 项目归档
+==========================================
+时间:  2026-12-12T15:59:13+08:00
+主机:  6inok7niwx9kxr9
+用户:  admin
+工作目录: /home/admin/onclite-build
+
+--- 源码树 HEAD ---
+edk2-msm-onclite   3aea0f807233d8aec683bed67ab6a5e62702058d
+UniXNU             7b1237932be1c66c85b39ddb702e1473deb1cc3b
+UniXNU-onclite     3fdceedfb8818db05e8452206aa30101e8593de9
+
+--- 大文件合回方法 ---
+  cd firmware && cat MSM8953_UEFI.fd.part* > MSM8953_UEFI.fd
+  cd payload   && cat payload.img.part*    > payload.img
+  (无 .part 后缀的即是原文件，无需合回)
+
+--- 文件清单 ---
+      2016  /home/admin/onclite-build/archive/config/UniXNU-onclite/board.toml
+      5361  /home/admin/onclite-build/archive/config/UniXNU-onclite/dts/onclite.dts
+       153  /home/admin/onclite-build/archive/config/UniXNU-onclite/feeds.toml
+      2859  /home/admin/onclite-build/archive/config/UniXNU-onclite/porting.toml
+       459  /home/admin/onclite-build/archive/config/UniXNU/unixnu.example.toml
+       219  /home/admin/onclite-build/archive/config/UniXNU/unixnu.local.toml
+       992  /home/admin/onclite-build/archive/diffs/edk2-msm-onclite.diff
+        41  /home/admin/onclite-build/archive/diffs/edk2-msm-onclite.head.txt
+        42  /home/admin/onclite-build/archive/diffs/edk2-msm-onclite.log.txt
+       117  /home/admin/onclite-build/archive/diffs/edk2-msm-onclite.remotes.txt
+         0  /home/admin/onclite-build/archive/diffs/edk2-msm-onclite.staged.diff
+       130  /home/admin/onclite-build/archive/diffs/edk2-msm-onclite.status.txt
+        47  /home/admin/onclite-build/archive/diffs/edk2-msm-onclite.untracked.txt
+      1417  /home/admin/onclite-build/archive/diffs/UniXNU.diff
+        41  /home/admin/onclite-build/archive/diffs/UniXNU.head.txt
+        68  /home/admin/onclite-build/archive/diffs/UniXNU.log.txt
+      4366  /home/admin/onclite-build/archive/diffs/UniXNU-onclite.diff
+        41  /home/admin/onclite-build/archive/diffs/UniXNU-onclite.head.txt
+        65  /home/admin/onclite-build/archive/diffs/UniXNU-onclite.log.txt
+       127  /home/admin/onclite-build/archive/diffs/UniXNU-onclite.remotes.txt
+         0  /home/admin/onclite-build/archive/diffs/UniXNU-onclite.staged.diff
+        48  /home/admin/onclite-build/archive/diffs/UniXNU-onclite.status.txt
+         0  /home/admin/onclite-build/archive/diffs/UniXNU-onclite.untracked.txt
+       103  /home/admin/onclite-build/archive/diffs/UniXNU.remotes.txt
+         0  /home/admin/onclite-build/archive/diffs/UniXNU.staged.diff
+        66  /home/admin/onclite-build/archive/diffs/UniXNU.status.txt
+        12  /home/admin/onclite-build/archive/diffs/UniXNU.untracked.txt
+     10131  /home/admin/onclite-build/archive/docs/PROJECT-STATUS.md
+      8641  /home/admin/onclite-build/archive/docs/scripts/archive-project.sh
+      2264  /home/admin/onclite-build/archive/docs/scripts/build-lk2nd.sh
+     31754  /home/admin/onclite-build/archive/docs/scripts/build-onclite.sh
+       590  /home/admin/onclite-build/archive/docs/scripts/check-workflows.sh
+      3975  /home/admin/onclite-build/archive/docs/scripts/cloud-backup.sh
+      7163  /home/admin/onclite-build/archive/docs/scripts/dump-dxecore-pe.py
+      2233  /home/admin/onclite-build/archive/docs/scripts/fix-freeze-on-fault.py
+      1502  /home/admin/onclite-build/archive/docs/scripts/fix-mapdepth.py
+      2942  /home/admin/onclite-build/archive/docs/scripts/patch-addrange.py
+      6827  /home/admin/onclite-build/archive/docs/scripts/patch-basepecoff-dbg2.py
+      8216  /home/admin/onclite-build/archive/docs/scripts/patch-basepecoff-dbg.py
+      2329  /home/admin/onclite-build/archive/docs/scripts/patch-dxemain-dbg.py
+      2554  /home/admin/onclite-build/archive/docs/scripts/patch-fd-reserved.py
+      3803  /home/admin/onclite-build/archive/docs/scripts/patch-gcd-dbg2.py
+      3495  /home/admin/onclite-build/archive/docs/scripts/patch-gcd-dbg3.py
+      3322  /home/admin/onclite-build/archive/docs/scripts/patch-gcd-dbg.py
+      3814  /home/admin/onclite-build/archive/docs/scripts/patch-gcd-final.py
+      3105  /home/admin/onclite-build/archive/docs/scripts/patch-page-final.py
+      5143  /home/admin/onclite-build/archive/docs/scripts/patch-prepi-dbg.py
+      2733  /home/admin/onclite-build/archive/docs/scripts/patch-prepi-lzma.py
+      3496  /home/admin/onclite-build/archive/docs/scripts/patch-ultimate-diag.py
+      2001  /home/admin/onclite-build/archive/docs/scripts/patch-wdt-diag.py
+   5703680  /home/admin/onclite-build/archive/firmware/boot-onclite.img
+    200704  /home/admin/onclite-build/archive/firmware/dxecore/DEBUG_GCC5_AARCH64_DxeCore.efi
+    200704  /home/admin/onclite-build/archive/firmware/dxecore/DEBUG_GCC5_AARCH64_MdeModulePkg_Core_Dxe_DxeMain_DEBUG_DxeCore.efi
+    200704  /home/admin/onclite-build/archive/firmware/dxecore/DEBUG_GCC5_AARCH64_MdeModulePkg_Core_Dxe_DxeMain_OUTPUT_DxeCore.efi
+    131072  /home/admin/onclite-build/archive/firmware/dxecore/RELEASE_CLANG38_AARCH64_DxeCore.efi
+    131072  /home/admin/onclite-build/archive/firmware/dxecore/RELEASE_CLANG38_AARCH64_MdeModulePkg_Core_Dxe_DxeMain_DEBUG_DxeCore.efi
+    131072  /home/admin/onclite-build/archive/firmware/dxecore/RELEASE_CLANG38_AARCH64_MdeModulePkg_Core_Dxe_DxeMain_OUTPUT_DxeCore.efi
+    200704  /home/admin/onclite-build/archive/firmware/dxecore/RELEASE_GCC5_AARCH64_DxeCore.efi
+    200704  /home/admin/onclite-build/archive/firmware/dxecore/RELEASE_GCC5_AARCH64_MdeModulePkg_Core_Dxe_DxeMain_DEBUG_DxeCore.efi
+    200704  /home/admin/onclite-build/archive/firmware/dxecore/RELEASE_GCC5_AARCH64_MdeModulePkg_Core_Dxe_DxeMain_OUTPUT_DxeCore.efi
+  33554432  /home/admin/onclite-build/archive/firmware/MSM8953_UEFI.fd
+      3320  /home/admin/onclite-build/archive/logs/edk2-msm-onclite/Common/edk2/ShellPkg/Application/ShellCTestApp/TestArgv.log
+      3320  /home/admin/onclite-build/archive/logs/UniXNU/out/feeds/mu_basecore-8f10084c/ShellPkg/Application/ShellCTestApp/TestArgv.log
+         0  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/armcpu/compile.log
+         0  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/armdt-platform/compile.log
+      6450  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/29c5ff0fcd16-ccmode_xts_init.log
+      4988  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/2a3b8ea04dd2-ccpad_cts3_encrypt.log
+      6416  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/4c26e784a200-ccn_mul.log
+      6450  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/506efc697e5b-ccmode_ccm_init.log
+      4994  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/5d4d2f38e525-ccder_blob_reserve_tl.log
+         0  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/6d0ee883f06f-ccsha256_di.log
+      5830  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/6d6ff76ddbe6-fipspost_post_tdes_ecb.log
+      6426  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/79ccbb0133a5-ccn_cond_neg.log
+      4982  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/7edfda52b4a0-ccrsa_pub_crypt.log
+      6422  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/86c9f8fae31f-ccn_divmod.log
+      4992  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/8ce7ce6b80e4-ccec_verify_composite.log
+      5006  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/974c8dd22d02-cced25519_make_key_pair.log
+      4988  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/99c6eddadc3e-ccecdh_generate_key.log
+      4966  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/9ee6440f887b-cczp_sub.log
+      4962  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/a3681ee7e9ea-ccn_set.log
+         0  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/a50988571d35-ccsha512_256_initial_state.log
+      6450  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/a8a739982a2b-ccmode_ofb_init.log
+      5008  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/ae224757a7a4-ccmode_factory_cfb8_encrypt.log
+         0  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/b4ac195d5781-ccsha1_vng_intel.log
+         0  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/bfb2a10bc2ce-ccsha256_vng_intel_di.log
+      4968  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/c258d55d507a-ccec_sign.log
+      6786  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/c420a88ee1d5-ccaes_vng_ctr_crypt.log
+      5660  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/c7e5b3ce23b8-ccrsa_pairwise_consistency_check.log
+      6456  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/ca25904737d8-ccmode_cfb_encrypt.log
+         0  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/cea548e6e74e-cc_try_abort.log
+      6456  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/d07564777909-ccmode_siv_decrypt.log
+      4984  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/d56b6ad92fd6-ccdrbg_nisthmac.log
+      4994  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/d610d2a037a5-ccec_generate_key_fips.log
+      4994  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/ea9b2048f9e8-ccder_blob_encode_oid.log
+      6418  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/f5a80452e4d8-ccn_muln.log
+      4986  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/corecrypto-2023/objects-namespaced/fc15d080806a-ccrsa_oaep_decode.log
+      5058  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/libpthread-kernel/kern_init.log
+      2958  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/libpthread-kernel/kern_support.log
+      5448  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/libpthread-kernel/kern_synch.log
+     67266  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/libpthread-kernel/source_pthread_bootstrap.log
+         0  /home/admin/onclite-build/archive/logs/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/software-aes/compile.log
+       652  /home/admin/onclite-build/archive/MANIFEST.txt
+      3805  /home/admin/onclite-build/archive/payload/onclite/ipados-17.7.11-21H461/onclite/device-tree/hardware.dtb
+  51040256  /home/admin/onclite-build/archive/payload/onclite/ipados-17.7.11-21H461/onclite/kernel/kernel.macho
+  94371840  /home/admin/onclite-build/archive/payload/onclite/ipados-17.7.11-21H461/onclite/payload/payload.img.part000
+  94371840  /home/admin/onclite-build/archive/payload/onclite/ipados-17.7.11-21H461/onclite/payload/payload.img.part001
+  12582912  /home/admin/onclite-build/archive/payload/onclite/ipados-17.7.11-21H461/onclite/payload/payload.img.part002
+
+--- 总计 ---
+281M	/home/admin/onclite-build/archive

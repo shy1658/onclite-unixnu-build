@@ -1,0 +1,2 @@
+origin	https://github.com/UniXNU/UniXNU.git (fetch)
+origin	https://github.com/UniXNU/UniXNU.git (push)

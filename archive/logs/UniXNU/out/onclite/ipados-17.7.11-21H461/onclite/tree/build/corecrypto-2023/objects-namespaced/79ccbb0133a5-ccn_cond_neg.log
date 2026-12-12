@@ -1,0 +1,38 @@
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/refer/corecrypto-2023/ccn/src/ccn_cond_neg.c:12:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/refer/corecrypto-2023/ccn/corecrypto/ccn_internal.h:17:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/refer/corecrypto-2023/cc/corecrypto/cc_memory.h:13:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/refer/corecrypto-2023/cc/corecrypto/cc_debug.h:25:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/pexpert/pexpert.h:34:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/kern/kern_types.h:36:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/mach_types.h:80:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/host_info.h:66:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/message.h:78:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/port.h:92:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/machine/vm_types.h:35:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/arm/vm_types.h:76:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/Availability.h:174:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/AvailabilityInternal.h:33:19: warning: public framework header includes private framework header 'AvailabilityInternalPrivate.h' [-Wframework-include-private-from-public]
+   33 | #if __has_include(<AvailabilityInternalPrivate.h>)
+      |                   ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/AvailabilityInternal.h:34:12: warning: public framework header includes private framework header 'AvailabilityInternalPrivate.h' [-Wframework-include-private-from-public]
+   34 |   #include <AvailabilityInternalPrivate.h>
+      |            ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/refer/corecrypto-2023/ccn/src/ccn_cond_neg.c:12:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/refer/corecrypto-2023/ccn/corecrypto/ccn_internal.h:17:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/refer/corecrypto-2023/cc/corecrypto/cc_memory.h:13:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/refer/corecrypto-2023/cc/corecrypto/cc_debug.h:25:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/pexpert/pexpert.h:34:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/kern/kern_types.h:36:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/mach_types.h:80:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/host_info.h:66:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/message.h:78:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/port.h:92:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/machine/vm_types.h:35:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/mach/arm/vm_types.h:76:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/Availability.h:291:19: warning: public framework header includes private framework header 'AvailabilityProhibitedInternal.h' [-Wframework-include-private-from-public]
+  291 | #if __has_include(<AvailabilityProhibitedInternal.h>)
+      |                   ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/Availability.h:292:12: warning: public framework header includes private framework header 'AvailabilityProhibitedInternal.h' [-Wframework-include-private-from-public]
+  292 |   #include <AvailabilityProhibitedInternal.h>
+      |            ^
+4 warnings generated.

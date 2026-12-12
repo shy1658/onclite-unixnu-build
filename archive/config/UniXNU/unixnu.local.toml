@@ -1,0 +1,7 @@
+[build]
+device = "../UniXNU-onclite"
+uefi = "../edk2-msm-onclite"
+dtb = "../edk2-msm-onclite/Platform/Xiaomi/msm8953/FdtBlob_compat/onclite.dtb"
+jobs = 4
+target = "DEBUG"
+kernel_args = ["-v", "serial=3", "debug=0x14e"]

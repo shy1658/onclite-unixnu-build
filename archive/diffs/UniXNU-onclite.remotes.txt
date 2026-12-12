@@ -1,0 +1,2 @@
+origin	https://github.com/bodammadob/UniXNU-onclite.git (fetch)
+origin	https://github.com/bodammadob/UniXNU-onclite.git (push)

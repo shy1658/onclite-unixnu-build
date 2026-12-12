@@ -1,0 +1,416 @@
+clang-24: warning: no such include directory: '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/libsa' [-Wmissing-include-dirs]
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:2:10: warning: multiple candidates for header 'kern/startup.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+    2 | #include <kern/startup.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:2:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/startup.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/EXTERNAL_HEADERS/stdint.h:23:10: warning: multiple candidates for header 'machine/types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/bsd/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/libsa' [-Wshadow-header]
+   23 | #include <machine/types.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:2:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/startup.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/EXTERNAL_HEADERS/stdint.h:23:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/bsd/machine/types.h:37:10: warning: multiple candidates for header 'arm/types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/bsd/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/libsa' [-Wshadow-header]
+   37 | #include "arm/types.h"
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:10: warning: multiple candidates for header 'kern/debug.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+    3 | #include <kern/debug.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:32:10: warning: multiple candidates for header 'kern/kcdata.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   32 | #include <kern/kcdata.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:32:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/kcdata.h:243:10: warning: multiple candidates for header 'string.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/libsa' [-Wshadow-header]
+  243 | #include <string.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:32:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/kcdata.h:243:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/string.h:60:10: warning: multiple candidates for header 'machine/trap.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   60 | #include <machine/trap.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:32:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/kcdata.h:243:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk/string.h:60:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/machine/trap.h:34:10: warning: multiple candidates for header 'arm/trap.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   34 | #include "arm/trap.h"
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:32:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/kcdata.h:1700:10: warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1700 |                 ((char*)kcdata_iter_payload(iter))[KCDATA_DESC_MAXLEN - 1] == 0;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/kcdata.h:1711:12: warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+ 1711 |         char *s = ((char*)kcdata_iter_payload(iter)) + offset;
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:38:10: warning: multiple candidates for header 'mach/boolean.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   38 | #include <mach/boolean.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:38:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/boolean.h:73:10: warning: multiple candidates for header 'mach/machine/boolean.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   73 | #include <mach/machine/boolean.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:38:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/boolean.h:73:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/boolean.h:35:10: warning: multiple candidates for header 'mach/arm/boolean.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   35 | #include "mach/arm/boolean.h"
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:39:10: warning: multiple candidates for header 'mach/kern_return.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   39 | #include <mach/kern_return.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kern_return.h:70:10: warning: multiple candidates for header 'mach/machine/kern_return.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   70 | #include <mach/machine/kern_return.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kern_return.h:70:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/kern_return.h:35:10: warning: multiple candidates for header 'mach/arm/kern_return.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   35 | #include "mach/arm/kern_return.h"
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:40:10: warning: multiple candidates for header 'mach/vm_types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   40 | #include <mach/vm_types.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:40:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/vm_types.h:35:10: warning: multiple candidates for header 'mach/port.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   35 | #include <mach/port.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:40:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/vm_types.h:35:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/port.h:92:10: warning: multiple candidates for header 'mach/machine/vm_types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   92 | #include <mach/machine/vm_types.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:3:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/debug.h:40:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/vm_types.h:35:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/port.h:92:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/vm_types.h:35:10: warning: multiple candidates for header 'mach/arm/vm_types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   35 | #include "mach/arm/vm_types.h"
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:10: warning: multiple candidates for header 'mach/kmod.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+    5 | #include <mach/kmod.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:10: warning: multiple candidates for header 'mach/mach_types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   39 | #include <mach/mach_types.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:80:10: warning: multiple candidates for header 'mach/host_info.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   80 | #include <mach/host_info.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:80:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/host_info.h:66:10: warning: multiple candidates for header 'mach/message.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   66 | #include <mach/message.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/host_info.h:67:10: warning: multiple candidates for header 'mach/vm_statistics.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   67 | #include <mach/vm_statistics.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/host_info.h:68:10: warning: multiple candidates for header 'mach/machine.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   68 | #include <mach/machine.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/host_info.h:70:10: warning: multiple candidates for header 'mach/time_value.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   70 | #include <mach/time_value.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:81:10: warning: multiple candidates for header 'mach/host_notify.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   81 | #include <mach/host_notify.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:82:10: warning: multiple candidates for header 'mach/host_special_ports.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   82 | #include <mach/host_special_ports.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:85:10: warning: multiple candidates for header 'mach/memory_object_types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   85 | #include <mach/memory_object_types.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:85:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/memory_object_types.h:75:10: warning: multiple candidates for header 'mach/vm_prot.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   75 | #include <mach/vm_prot.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/memory_object_types.h:76:10: warning: multiple candidates for header 'mach/vm_sync.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   76 | #include <mach/vm_sync.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:10: warning: multiple candidates for header 'mach/exception_types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   87 | #include <mach/exception_types.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:62:10: warning: multiple candidates for header 'mach/machine/exception.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   62 | #include <mach/machine/exception.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:62:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/exception.h:35:10: warning: multiple candidates for header 'mach/arm/exception.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   35 | #include "mach/arm/exception.h"
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:193:10: warning: multiple candidates for header 'mach/thread_status.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  193 | #include <mach/thread_status.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:193:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/thread_status.h:76:10: warning: multiple candidates for header 'mach/machine/thread_status.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   76 | #include <mach/machine/thread_status.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:193:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/thread_status.h:76:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/thread_status.h:35:10: warning: multiple candidates for header 'mach/arm/thread_status.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   35 | #include "mach/arm/thread_status.h"
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:193:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/thread_status.h:76:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/thread_status.h:35:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:38:10: warning: multiple candidates for header 'mach/machine/_structs.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   38 | #include <mach/machine/_structs.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:193:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/thread_status.h:76:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/thread_status.h:35:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:38:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/_structs.h:35:10: warning: multiple candidates for header 'mach/arm/_structs.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   35 | #include "mach/arm/_structs.h"
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:193:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/thread_status.h:76:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/thread_status.h:35:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:39:10: warning: multiple candidates for header 'mach/machine/thread_state.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   39 | #include <mach/machine/thread_state.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:193:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/thread_status.h:76:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/thread_status.h:35:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/thread_state.h:35:10: warning: multiple candidates for header 'mach/arm/thread_state.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   35 | #include "mach/arm/thread_state.h"
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:193:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/thread_status.h:76:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/thread_status.h:35:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:322:10: warning: multiple candidates for header 'kern/assert.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  322 | #include <kern/assert.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:193:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/thread_status.h:76:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/thread_status.h:35:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:322:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/assert.h:64:10: warning: multiple candidates for header 'kern/macro_help.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   64 | #include <kern/macro_help.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:193:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/thread_status.h:76:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/thread_status.h:35:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:323:10: warning: multiple candidates for header 'arm64/proc_reg.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/arm64' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  323 | #include <arm64/proc_reg.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:723:47: warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  723 |         return (register_t)(is_saved_state32(iss) ? (const_saved_state32(iss)->r[reg]) : (const_saved_state64(iss)->x[reg]));
+      |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:723:84: warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  723 |         return (register_t)(is_saved_state32(iss) ? (const_saved_state32(iss)->r[reg]) : (const_saved_state64(iss)->x[reg]));
+      |                                                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:735:3: warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  735 |                 saved_state32(iss)->r[reg] = CAST_ASSERT_SAFE(uint32_t, value);
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:756:3: warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  756 |                 saved_state64(iss)->x[reg] = (uint64_t)value;
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:769:3: warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  769 |                 saved_state32(iss)->r[reg] = CAST_ASSERT_SAFE(uint32_t, value);
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm/thread_status.h:790:3: warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  790 |                 saved_state64(iss)->x[reg] = (uint64_t)value;
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:87:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/exception_types.h:195:10: warning: multiple candidates for header 'mach_debug/ipc_info.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach_debug' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  195 | #include <mach_debug/ipc_info.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:89:10: warning: multiple candidates for header 'mach/mach_voucher_types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   89 | #include <mach/mach_voucher_types.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:89:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_voucher_types.h:32:10: warning: multiple candidates for header 'mach/std_types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   32 | #include <mach/std_types.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:90:10: warning: multiple candidates for header 'mach/processor_info.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   90 | #include <mach/processor_info.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:90:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/processor_info.h:72:10: warning: multiple candidates for header 'mach/machine/processor_info.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   72 | #include <mach/machine/processor_info.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:90:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/processor_info.h:72:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/processor_info.h:35:10: warning: multiple candidates for header 'mach/arm/processor_info.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   35 | #include "mach/arm/processor_info.h"
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:91:10: warning: multiple candidates for header 'mach/task_info.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   91 | #include <mach/task_info.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:91:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/task_info.h:71:10: warning: multiple candidates for header 'mach/policy.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   71 | #include <mach/policy.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:92:10: warning: multiple candidates for header 'mach/task_inspect.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   92 | #include <mach/task_inspect.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:93:10: warning: multiple candidates for header 'mach/task_policy.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   93 | #include <mach/task_policy.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:93:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/task_policy.h:184:10: warning: multiple candidates for header 'mach/task_policy_private.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  184 | #include <mach/task_policy_private.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:94:10: warning: multiple candidates for header 'mach/task_special_ports.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   94 | #include <mach/task_special_ports.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:95:10: warning: multiple candidates for header 'mach/thread_info.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   95 | #include <mach/thread_info.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:96:10: warning: multiple candidates for header 'mach/thread_policy.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   96 | #include <mach/thread_policy.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:96:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/thread_policy.h:268:10: warning: multiple candidates for header 'mach/thread_policy_private.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  268 | #include <mach/thread_policy_private.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:97:10: warning: multiple candidates for header 'mach/thread_special_ports.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   97 | #include <mach/thread_special_ports.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:100:10: warning: multiple candidates for header 'mach/clock_types.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  100 | #include <mach/clock_types.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:101:10: warning: multiple candidates for header 'mach/vm_attributes.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  101 | #include <mach/vm_attributes.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:102:10: warning: multiple candidates for header 'mach/vm_inherit.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  102 | #include <mach/vm_inherit.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:103:10: warning: multiple candidates for header 'mach/vm_purgable.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  103 | #include <mach/vm_purgable.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:104:10: warning: multiple candidates for header 'mach/vm_behavior.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  104 | #include <mach/vm_behavior.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:109:10: warning: multiple candidates for header 'mach/vm_region.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  109 | #include <mach/vm_region.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:109:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/vm_region.h:47:10: warning: multiple candidates for header 'mach/machine/vm_param.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   47 | #include <mach/machine/vm_param.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:109:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/vm_region.h:47:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/machine/vm_param.h:35:10: warning: multiple candidates for header 'mach/arm/vm_param.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/arm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+   35 | #include "mach/arm/vm_param.h"
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:111:10: warning: multiple candidates for header 'mach/dyld_kernel.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  111 | #include <mach/dyld_kernel.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:115:10: warning: multiple candidates for header 'mach/vm_param.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  115 | #include <mach/vm_param.h>
+      |          ^
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:5:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/kmod.h:39:
+In file included from /home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/mach_types.h:115:
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/vm_param.h:271:10: warning: multiple candidates for header 'vm/vm_memtag.h' found; directory '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/vm' chosen, ignoring others including '/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/build/xnu/ios-obj/EXPORT_HDRS/osfmk' [-Wshadow-header]
+  271 | #include <vm/vm_memtag.h>
+      |          ^
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/mach/vm_param.h:425:9: warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  425 |         return "BKMGTPE"[bits / 10];
+      |                ^~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/bsd/kern/source_pthread_bootstrap.c:23:1: warning: cast from 'void (*)(void)' to 'typeof (source_pthread_bootstrap()) (*)(const void *)' (aka 'void (*)(const void *)') converts to incompatible function type [-Wcast-function-type-strict]
+   23 | STARTUP(EARLY_BOOT, STARTUP_RANK_SECOND, source_pthread_bootstrap);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/startup.h:215:2: note: expanded from macro 'STARTUP'
+  215 |         __STARTUP(func, __LINE__, subsystem, rank, func)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/startup.h:761:2: note: expanded from macro '__STARTUP'
+  761 |         __STARTUP1(name, line, subsystem, rank, func, , NULL)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/startup.h:757:12: note: expanded from macro '__STARTUP1'
+  757 |             rank, __STARTUP_FUNC_CAST(func, a), b, \
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/admin/onclite-build/UniXNU/out/onclite/ipados-17.7.11-21H461/onclite/tree/.cache/xnu-work/osfmk/kern/startup.h:748:6: note: expanded from macro '__STARTUP_FUNC_CAST'
+  748 |             (typeof(func(a))(*)(const void *))func
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+80 warnings generated.

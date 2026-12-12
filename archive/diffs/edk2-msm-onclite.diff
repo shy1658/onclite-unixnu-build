@@ -1,0 +1,24 @@
+diff --git a/Common/edk2 b/Common/edk2
+--- a/Common/edk2
++++ b/Common/edk2
+@@ -1 +1 @@
+-Subproject commit 7f5a1d76c5f4add2d3a8ef2ae4a93d941099b8c7
++Subproject commit 7f5a1d76c5f4add2d3a8ef2ae4a93d941099b8c7-dirty
+diff --git a/Silicon/Qualcomm/QcomPkg/QcomCommonDsc.inc b/Silicon/Qualcomm/QcomPkg/QcomCommonDsc.inc
+index 2376d8f..53aae30 100644
+--- a/Silicon/Qualcomm/QcomPkg/QcomCommonDsc.inc
++++ b/Silicon/Qualcomm/QcomPkg/QcomCommonDsc.inc
+@@ -350,6 +350,7 @@
+   # PrePI
+   Silicon/Qualcomm/QcomPkg/PrePi/PrePi.inf {
+     <LibraryClasses>
++    NULL|MdeModulePkg/Library/LzmaCustomDecompressLib/LzmaCustomDecompressLib.inf
+     !if $(USE_UART) == 1
+       SerialPortLib|Silicon/Qualcomm/QcomPkg/Library/QcomGeniSerialPortLib/QcomGeniSerialPortLib.inf
+     !else
+diff --git a/tools/Installer b/tools/Installer
+--- a/tools/Installer
++++ b/tools/Installer
+@@ -1 +1 @@
+-Subproject commit 79968774636af5ce259c66928716eacdc9c1b815
++Subproject commit 79968774636af5ce259c66928716eacdc9c1b815-dirty
