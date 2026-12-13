@@ -193,24 +193,28 @@ TAR_SIZE=$(du -h "$TAR" | cut -f1)
 echo "  tarball: $TAR_SIZE"
 
 if [ -n "${GH_TOKEN:-}" ]; then
+  # 注意：创建 Release 必须带 Content-Type: application/json，
+  # 否则 curl 默认发 application/x-www-form-urlencoded，GitHub 会 400。
   RESP=$(curl -fsS -H "Authorization: token $GH_TOKEN" \
     -H "Accept: application/vnd.github+json" \
+    -H "Content-Type: application/json" \
     "$API/releases" \
-    -d "{\"tag_name\":\"$TAG\",\"name\":\"onclite 项目归档 $STAMP\",\"body\":\"完整归档：固件 + payload + 源码改动 + 文档。\\n\\n见 archive/ 目录与 PROJECT-STATUS.md。\",\"draft\":false,\"prerelease\":false}" 2>/dev/null) || RESP=""
+    -d "{\"tag_name\":\"$TAG\",\"name\":\"onclite 项目归档 $STAMP\",\"body\":\"完整归档：固件 + payload + 源码改动 + 文档。\\\\n\\\\n见 archive/ 目录与 PROJECT-STATUS.md。\",\"draft\":false,\"prerelease\":false}") || {
+      echo "  创建 Release 失败（见上方 curl 报错），git 分支里已有全部文件"
+      RESP=""
+    }
   UPLOAD_URL=$(echo "$RESP" | grep -o '"upload_url": *"[^"]*"' | head -1 | sed 's/.*"\(https[^"]*\)"/\1/; s/{?name,label}//')
   if [ -n "$UPLOAD_URL" ]; then
-    echo "  上传 tarball ..."
+    echo "  上传 tarball ($TAR_SIZE) ..."
     if curl -fsS -H "Authorization: token $GH_TOKEN" \
          -H "Content-Type: application/gzip" \
          --data-binary "@$TAR" \
          --max-time 1800 \
-         "$UPLOAD_URL?name=onclite-archive-$STAMP.tar.gz" >/dev/null 2>&1; then
+         "$UPLOAD_URL?name=onclite-archive-$STAMP.tar.gz" >/dev/null; then
       echo "✓ Release 已创建：https://github.com/$REPO/releases/tag/$TAG"
     else
       echo "  tarball 上传失败（可能网络慢），git 分支里已有全部文件"
     fi
-  else
-    echo "  创建 Release 失败，git 分支里已有全部文件"
   fi
 fi
 
